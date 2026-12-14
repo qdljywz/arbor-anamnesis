@@ -74,6 +74,12 @@ uvicorn services.orchestrator.app:app --reload --port 8080
 # http://127.0.0.1:8080
 ```
 
+`requirements.txt` 覆盖 API、评测与 mock。若要用仓库脚本本地下载/托管 Qwen，或拉取公开数据集，再装可选依赖（先按本机 CUDA 安装 `torch`）：
+
+```bash
+pip install -r requirements-llm.txt
+```
+
 下载模型并启动本地 OpenAI 兼容服务后：
 
 ```bash
