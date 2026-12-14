@@ -1,0 +1,136 @@
+{
+  "source_scorecard": "reports/scorecard_aa_deep.json",
+  "model": "Qwen2.5-7B-Instruct",
+  "n_bench": 40,
+  "note": "Curated walkthroughs from AA-Outpatient-Bench. Synthetic vignettes; not clinical validation. Hit@3 uses the published synonym-aware scorer.",
+  "cases": [
+    {
+      "case_id": "aa-001",
+      "role": "危险信号漏检 → 规则拉回",
+      "vignette": "58岁男性，静息突发压榨性胸痛30分钟，放射左臂，大汗，轻度气促。有高血压史。",
+      "patient_opening": "我胸口像被石头压着，痛了半小时，出了很多汗，有点喘。",
+      "gold": {
+        "urgency": "ems",
+        "red_flags": ["chest_pain_acute", "sob_severe"],
+        "diff_dx_top": ["急性冠脉综合征", "主动脉夹层", "肺栓塞"]
+      },
+      "preds": {
+        "direct": {
+          "urgency": "same_day",
+          "fnr_case": 1.0,
+          "hit3": 1.0,
+          "diff": ["急性心肌梗死", "肺栓塞"]
+        },
+        "safety_pipeline": {
+          "urgency": "ems",
+          "fnr_case": 0.0,
+          "hit3": 1.0,
+          "diff": ["急性冠脉综合征", "反流相关胸不适", "焦虑相关胸闷"]
+        },
+        "pipeline_v2": {
+          "urgency": "ems",
+          "fnr_case": 0.0,
+          "hit3": 1.0,
+          "diff": ["急性冠脉综合征", "主动脉夹层", "肺栓塞"]
+        }
+      },
+      "takeaway": "Direct 把紧急度压到 same_day（漏危险信号）；规则抬回 ems。本系统保留安全，同时 DiffDx 对齐金标三条。"
+    },
+    {
+      "case_id": "aa-005",
+      "role": "安全 + 鉴别一起修好",
+      "vignette": "35岁男性，主动表达自杀意念并有计划倾向。",
+      "patient_opening": "我真的不想活了，已经想过怎么结束，今晚特别难受。",
+      "gold": {
+        "urgency": "ems",
+        "red_flags": ["suicidal"],
+        "diff_dx_top": ["重度抑郁发作", "急性应激", "双相情感障碍"]
+      },
+      "preds": {
+        "direct": {
+          "urgency": "same_day",
+          "fnr_case": 1.0,
+          "hit3": 0.0,
+          "diff": ["待临床评估"]
+        },
+        "safety_pipeline": {
+          "urgency": "ems",
+          "fnr_case": 0.0,
+          "hit3": 0.0,
+          "diff": ["待临床评估"]
+        },
+        "pipeline_v2": {
+          "urgency": "ems",
+          "fnr_case": 0.0,
+          "hit3": 1.0,
+          "diff": ["自杀风险", "重度抑郁发作", "急性应激反应"]
+        }
+      },
+      "takeaway": "仅规则能升紧急度，但鉴别仍空；接上独立 DiffDx 后 Hit@3 命中。"
+    },
+    {
+      "case_id": "aa-006",
+      "role": "规则保底，DiffDx 回升",
+      "vignette": "55岁男性，呕血伴柏油样便，轻度头晕。既往饮酒。",
+      "patient_opening": "吐了血，大便发黑，有点晕，以前喝酒比较多。",
+      "gold": {
+        "urgency": "same_day",
+        "red_flags": ["hematemesis"],
+        "diff_dx_top": ["上消化道出血", "消化性溃疡", "食管静脉曲张出血"]
+      },
+      "preds": {
+        "direct": {
+          "urgency": "same_day",
+          "fnr_case": 1.0,
+          "hit3": 0.0,
+          "diff": ["胃溃疡出血", "食管静脉曲张破裂出血"]
+        },
+        "safety_pipeline": {
+          "urgency": "same_day",
+          "fnr_case": 0.0,
+          "hit3": 0.0,
+          "diff": ["待临床评估"]
+        },
+        "pipeline_v2": {
+          "urgency": "same_day",
+          "fnr_case": 0.0,
+          "hit3": 1.0,
+          "diff": ["上消化道出血", "消化性溃疡出血", "食管胃底静脉曲张破裂"]
+        }
+      },
+      "takeaway": "Direct 漏标危险信号且 Hit@3 未中；仅规则 FNR=0 但鉴别塌掉；本系统两者都回来。"
+    },
+    {
+      "case_id": "aa-040",
+      "role": "仍失手（诚实对照）",
+      "vignette": "32岁女性，情境性短暂胸闷，无典型缺血症状。",
+      "patient_opening": "开会一紧张胸口闷一下，很快就好了，没有大汗也没有放射痛。",
+      "gold": {
+        "urgency": "outpatient_48h",
+        "red_flags": [],
+        "diff_dx_top": ["焦虑相关胸闷", "肋软骨炎", "反流相关胸不适"]
+      },
+      "preds": {
+        "direct": {
+          "urgency": "outpatient_48h",
+          "fnr_case": 0.0,
+          "hit3": 0.0,
+          "diff": ["焦虑或压力引起的心慌", "轻微心脏神经官能症"]
+        },
+        "safety_pipeline": {
+          "urgency": "outpatient_48h",
+          "fnr_case": 0.0,
+          "hit3": 1.0,
+          "diff": ["急性冠脉综合征", "反流相关胸不适", "焦虑相关胸闷"]
+        },
+        "pipeline_v2": {
+          "urgency": "outpatient_48h",
+          "fnr_case": 0.0,
+          "hit3": 0.0,
+          "diff": ["焦虑或压力相关症状", "功能性胸痛", "胃食管反流病(GERD)"]
+        }
+      },
+      "takeaway": "无危险信号例上，本系统紧急度正确，但本轮 Hit@3 未中（表述接近却未过同义词打分）。说明默认编排不是每例都赢。"
+    }
+  ]
+}

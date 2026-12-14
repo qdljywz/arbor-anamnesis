@@ -18,6 +18,7 @@ reports/*.json
 !reports/scorecard_aa_deep.json
 !reports/scorecard_aa_innov.json
 !reports/scorecard_mock.json
+!reports/example_cases.json
 
 # Local-only vendor trees & private notes (public tree via scripts/prepare_opensource.py)
 third_party/

@@ -30,7 +30,8 @@
 假阳性约 2.5%。相对仅危险信号规则：FNR 同为 0，Hit@3 从约 0.25 回到 0.83——安全主要来自危险信号规则，鉴别回升主要来自独立 DiffDx。
 
 完整表与分层指标：[AA_DEEP_METRICS_REPORT](reports/AA_DEEP_METRICS_REPORT.md)  
-可视化看板：[在线打开](https://qdljywz.github.io/arbor-anamnesis/)  
+可视化看板：[在线打开](https://qdljywz.github.io/arbor-anamnesis/) · [病例走读示例](https://qdljywz.github.io/arbor-anamnesis/#examples)  
+病例对照写读：[EXAMPLE_CASES](reports/EXAMPLE_CASES.md)（含一例仍失手）  
 评测集：[AA-Outpatient-Bench](datasets/aa_outpatient_bench/)（随仓开源）  
 读数说明：[docs/VALUE.md](docs/VALUE.md) · 协议：[docs/evaluation_protocol.md](docs/evaluation_protocol.md)
 

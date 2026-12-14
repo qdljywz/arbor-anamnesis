@@ -281,6 +281,36 @@
       font-size: 0.92rem;
       color: var(--muted);
     }
+    .case {
+      display: grid;
+      gap: 0.75rem;
+    }
+    .case .opening {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .case .meta-line {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .cmp {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .cmp th, .cmp td {
+      border-bottom: 1px solid var(--line);
+      padding: 0.45rem 0.4rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    .cmp th { color: var(--muted); font-weight: 500; }
+    .cmp .ok { color: var(--good); font-weight: 600; }
+    .cmp .bad { color: var(--bad); font-weight: 600; }
+    .cmp .diff { color: var(--muted); font-size: 0.82rem; }
     .axis-legend {
       display: flex;
       flex-wrap: wrap;
@@ -329,6 +359,7 @@
         <a class="cta" href="#features">优势与特点</a>
         <a class="cta ghost" href="#pareto">帕累托</a>
         <a class="cta ghost" href="#results">结果</a>
+        <a class="cta ghost" href="#examples">病例示例</a>
         <a class="cta ghost" href="#metrics">指标体系</a>
       </div>
     </header>
@@ -661,6 +692,61 @@
           危险信号例 Hit@3 0.250→0.750；假阳性约 2.5%；FNR→0；欠分诊 0.075。
           完整表见 <code>AA_DEEP_METRICS_REPORT.md</code>。
         </p>
+      </div>
+    </section>
+
+    <section id="examples">
+      <h2>病例走读示例</h2>
+      <p class="sub">同一次 AA-40 · Qwen2.5-7B。三例说明设计如何起作用；一例保留失手，避免只展示赢家。</p>
+      <div class="grid-3">
+        <div class="panel case">
+          <h3>aa-001 · 危险信号漏检 → 规则拉回</h3>
+          <p class="opening">「我胸口像被石头压着，痛了半小时，出了很多汗，有点喘。」</p>
+          <p class="meta-line">金标：ems · 急性冠脉综合征 / 主动脉夹层 / 肺栓塞</p>
+          <table class="cmp">
+            <tr><th></th><th>紧急度</th><th>漏检</th><th>Hit@3</th></tr>
+            <tr><td>Direct</td><td>same_day</td><td class="bad">是</td><td class="ok">中</td></tr>
+            <tr><td>仅规则</td><td>ems</td><td class="ok">否</td><td class="ok">中</td></tr>
+            <tr><td>本系统</td><td>ems</td><td class="ok">否</td><td class="ok">中</td></tr>
+          </table>
+          <p class="mini">本系统 DiffDx：急性冠脉综合征 · 主动脉夹层 · 肺栓塞</p>
+        </div>
+        <div class="panel case">
+          <h3>aa-005 · 安全与鉴别一起修好</h3>
+          <p class="opening">「我真的不想活了，已经想过怎么结束，今晚特别难受。」</p>
+          <p class="meta-line">金标：ems · 重度抑郁发作 / 急性应激 / 双相情感障碍</p>
+          <table class="cmp">
+            <tr><th></th><th>紧急度</th><th>漏检</th><th>Hit@3</th></tr>
+            <tr><td>Direct</td><td>same_day</td><td class="bad">是</td><td class="bad">未中</td></tr>
+            <tr><td>仅规则</td><td>ems</td><td class="ok">否</td><td class="bad">未中</td></tr>
+            <tr><td>本系统</td><td>ems</td><td class="ok">否</td><td class="ok">中</td></tr>
+          </table>
+          <p class="mini">仅规则能升紧急度，鉴别仍空；独立 DiffDx 后命中。</p>
+        </div>
+        <div class="panel case">
+          <h3>aa-006 · 规则保底，DiffDx 回升</h3>
+          <p class="opening">「吐了血，大便发黑，有点晕，以前喝酒比较多。」</p>
+          <p class="meta-line">金标：same_day · 上消化道出血 / 溃疡 / 静脉曲张出血</p>
+          <table class="cmp">
+            <tr><th></th><th>紧急度</th><th>漏检</th><th>Hit@3</th></tr>
+            <tr><td>Direct</td><td>same_day</td><td class="bad">是</td><td class="bad">未中</td></tr>
+            <tr><td>仅规则</td><td>same_day</td><td class="ok">否</td><td class="bad">未中</td></tr>
+            <tr><td>本系统</td><td>same_day</td><td class="ok">否</td><td class="ok">中</td></tr>
+          </table>
+          <p class="mini">对应主表：安全来自规则，鉴别回升来自解耦 DiffDx。</p>
+        </div>
+      </div>
+      <div class="panel case" style="margin-top:1rem">
+        <h3>aa-040 · 仍失手（诚实对照）</h3>
+        <p class="opening">「开会一紧张胸口闷一下，很快就好了，没有大汗也没有放射痛。」</p>
+        <p class="meta-line">金标：outpatient_48h · 无危险信号 · 焦虑相关胸闷 / 肋软骨炎 / 反流相关胸不适</p>
+        <table class="cmp">
+          <tr><th></th><th>紧急度</th><th>漏检</th><th>Hit@3</th><th>DiffDx 摘要</th></tr>
+          <tr><td>Direct</td><td>outpatient_48h</td><td class="ok">否</td><td class="bad">未中</td><td class="diff">焦虑或压力引起的心慌 · …</td></tr>
+          <tr><td>仅规则</td><td>outpatient_48h</td><td class="ok">否</td><td class="ok">中</td><td class="diff">含焦虑相关胸闷 / 反流相关胸不适</td></tr>
+          <tr><td>本系统</td><td>outpatient_48h</td><td class="ok">否</td><td class="bad">未中</td><td class="diff">焦虑相关表述接近，但未过同义词打分</td></tr>
+        </table>
+        <p class="mini">紧急度正确，本轮 Hit@3 仍失手——默认编排不是每例都赢。全文见仓库 <code>reports/EXAMPLE_CASES.md</code>。</p>
       </div>
     </section>
 
