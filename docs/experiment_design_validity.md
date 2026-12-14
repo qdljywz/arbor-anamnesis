@@ -5,7 +5,7 @@
 
 ## 能支持什么
 
-在同一模型权重、同一批题目、同一套自动指标下，比较不同编排策略是否带来可复现的改进。当前主结论是：相对 Direct，`pipeline_v2` 在红旗 FNR、欠分诊与 DiffDx Hit@3 上同向变好；相对纯规则闸门，FNR 持平而 Hit@3 回升。
+在同一模型权重、同一批题目、同一套自动指标下，比较不同编排策略是否带来可复现的改进。当前主结论是：相对 Direct，Arbor Anamnesis（闸门 + 独立 DiffDx；策略 ID `pipeline_v2`）在红旗 FNR、欠分诊与 DiffDx Hit@3 上同向变好；相对纯规则闸门，FNR 持平而 Hit@3 回升。
 
 ## 对照怎么做
 
@@ -14,7 +14,7 @@
 | 同模型权重 | 固定 Qwen2.5-7B-Instruct |
 | 同题同协议 | 同一批 vignette、同一接口与解析规则 |
 | 基线 | Direct；另保留纯规则闸门作消融 |
-| 主系统 | `pipeline_v2`（闸门 + 独立 DiffDx） |
+| 默认系统 | Arbor Anamnesis = 闸门 + 独立 DiffDx（策略 ID `pipeline_v2`） |
 | 不确定性 | bootstrap 95% CI |
 | 公开主表 | 只保留进入最终系统的对照条件 |
 
