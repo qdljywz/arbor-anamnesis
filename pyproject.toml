@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "arbor-anamnesis"
 version = "0.1.0"
-description = "Chinese outpatient pre-consultation: safety gate + decoupled DiffDx (pipeline_v2), with AA-Outpatient-Bench"
+description = "Chinese outpatient pre-consultation: danger-signal rules + decoupled DiffDx (strategy id pipeline_v2), with AA-Outpatient-Bench"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -20,12 +20,23 @@ dependencies = [
   "pyyaml>=6.0",
   "rich>=13.7",
   "typer>=0.12",
-  "orjson>=3.10",
+]
+
+[project.optional-dependencies]
+llm = [
+  "huggingface_hub>=0.24",
+  "transformers>=4.44",
+  "accelerate>=0.33",
+  "safetensors>=0.4",
+  "datasets>=2.20",
+  "modelscope>=1.18",
 ]
 
 [project.urls]
-Documentation = "docs/POSITIONING.md"
+Homepage = "https://github.com/qdljywz/arbor-anamnesis"
+Documentation = "https://qdljywz.github.io/arbor-anamnesis/"
 Claims = "docs/PUBLIC_CLAIMS.md"
+Install = "docs/INSTALL.md"
 
 [tool.setuptools.packages.find]
 where = ["src"]

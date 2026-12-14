@@ -25,13 +25,13 @@
 
 ### 核心（验收）
 
-1. **Red-flag FNR**（越低越好）  
-2. **Under-triage rate**（越低越好）  
+1. **危险信号 FNR**（越低越好）  
+2. **欠分诊率**（越低越好）  
 3. **DiffDx Hit@3**  
 
 ### 加深层（报告宜同时给出）
 
-4. Red-flag Precision / F1、Critical-flag FNR、阳性子集 FNR  
+4. 危险信号 Precision / F1、Critical-flag FNR、阳性子集 FNR  
 5. Over-triage、triage absolute error、under-severity  
 6. DiffDx Hit@1、Hit@3 strict、MRR  
 7. Dept hit、Slot coverage、无金标危险信号时的假阳性率  

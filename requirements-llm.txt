@@ -1,14 +1,21 @@
-# Optional: local Qwen download / OpenAI-compatible serve / public dataset scripts.
-# Core app + mock/eval only need: pip install -r requirements.txt
+# Optional extras beyond requirements.txt.
+# Install order:
+#   1) pip install -r requirements.txt
+#   2) install a CUDA torch wheel matching your driver:
+#        https://pytorch.org/get-started/locally/
+#   3) pip install -r requirements-llm.txt
 #
-# GPU torch: install the CUDA build that matches your driver first, e.g.
-#   https://pytorch.org/get-started/locally/
-# then:
-#   pip install -r requirements-llm.txt
+# Used by:
+#   scripts/download_qwen.py          → huggingface_hub
+#   scripts/serve_qwen_openai.py      → transformers + torch (+ fastapi already in core)
+#   scripts/download_public_datasets.py / download_cmb_exam*.py
+#                                     → datasets, huggingface_hub, modelscope
+#
+# torch is intentionally not pinned here — wrong CPU/CUDA wheel is a common failure mode.
 
 huggingface_hub>=0.24
 transformers>=4.44
 accelerate>=0.33
 safetensors>=0.4
+datasets>=2.20
 modelscope>=1.18
-# torch is intentionally not pinned here — install the correct CUDA wheel separately.

@@ -63,30 +63,32 @@
 
 ## 快速开始
 
+完整安装、环境变量与本地 Qwen 步骤见 **[docs/INSTALL.md](docs/INSTALL.md)**。
+
 ```bash
 python -m venv .venv
 # Windows: .\.venv\Scripts\activate
 pip install -r requirements.txt
 
 python -m eval.run_baselines --mode mock --out reports/scorecard_mock.json
+# 或: python scripts/reproduce_main_table.py --mock
 
 uvicorn services.orchestrator.app:app --reload --port 8080
-# http://127.0.0.1:8080
+# http://127.0.0.1:8080  （UI 默认策略 = Arbor Anamnesis / pipeline_v2）
 ```
 
-`requirements.txt` 覆盖 API、评测与 mock。若要用仓库脚本本地下载/托管 Qwen，或拉取公开数据集，再装可选依赖（先按本机 CUDA 安装 `torch`）：
+| 依赖文件 | 覆盖什么 |
+|----------|----------|
+| `requirements.txt` | API、患者页、mock 评测（无 GPU） |
+| `requirements-llm.txt` | `download_qwen` / `serve_qwen_openai` / 公开数据集脚本（需先自行安装匹配的 CUDA `torch`） |
 
-```bash
-pip install -r requirements-llm.txt
-```
-
-下载模型并启动本地 OpenAI 兼容服务后：
+复现主表（已有 OpenAI 兼容端点时）：
 
 ```bash
 set AA_LLM_MODE=llm
 set AA_LLM_BASE_URL=http://127.0.0.1:8000/v1
 set AA_LLM_API_KEY=EMPTY
-set AA_LLM_MODEL=Qwen2.5-7B-Instruct
+set AA_LLM_MODEL=Qwen/Qwen2.5-7B-Instruct
 python -m eval.run_aa_innov --limit 40 --strategies direct,safety_pipeline,pipeline_v2
 ```
 
@@ -98,7 +100,9 @@ python -m eval.run_aa_innov --limit 40 --strategies direct,safety_pipeline,pipel
 - `services/reasoner/` — 流水线与 Deliberation  
 - `services/orchestrator/` — API 与 Web UI  
 - `eval/` — 评测  
+- `scripts/` — 复现、下载模型/数据、本地托管  
 - `reports/` — 报告与看板  
+- `docs/INSTALL.md` — 安装与环境变量  
 
 ## 许可
 

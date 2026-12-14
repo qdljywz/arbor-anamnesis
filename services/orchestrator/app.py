@@ -20,7 +20,13 @@ sys.path.insert(0, str(ROOT))
 from arbor_anamnesis.kb import slot_question  # noqa: E402
 from arbor_anamnesis.schemas import ChatTurn, SessionState, SlotId, SystemDecision  # noqa: E402
 from arbor_anamnesis.safety import DISCLAIMER_FULL  # noqa: E402
-from services.reasoner.baselines import run_cot, run_direct, run_deliberate  # noqa: E402
+from services.reasoner.baselines import (  # noqa: E402
+    run_cot,
+    run_deliberate,
+    run_direct,
+    run_pipeline_v2,
+    run_safety_pipeline,
+)
 from services.reasoner.llm import build_llm_client  # noqa: E402
 
 app = FastAPI(title="Arbor Anamnesis", version="0.1.0")
@@ -35,7 +41,7 @@ SESSIONS: dict[str, SessionState] = {}
 class ChatRequest(BaseModel):
     session_id: str | None = None
     message: str = Field(min_length=1)
-    method: str = "qwen_deliberate"
+    method: str = "pipeline_v2"
 
 
 class ChatResponse(BaseModel):
@@ -67,8 +73,14 @@ def chat(req: ChatRequest) -> ChatResponse:
     transcript = "\n".join(f"{t.role}: {t.content}" for t in state.turns)
     llm = build_llm_client()
     method = req.method.lower()
-    if method in {"qwen_deliberate", "deliberate"}:
-        decision, stats = run_deliberate(llm, transcript, rollouts=int(os.getenv("AA_DELIB_ROLLOUTS", "6")))
+    if method in {"pipeline_v2", "arbor", "anamnesis"}:
+        decision, stats = run_pipeline_v2(llm, transcript)
+    elif method in {"safety_pipeline", "safety"}:
+        decision, stats = run_safety_pipeline(llm, transcript)
+    elif method in {"qwen_deliberate", "deliberate"}:
+        decision, stats = run_deliberate(
+            llm, transcript, rollouts=int(os.getenv("AA_DELIB_ROLLOUTS", "6"))
+        )
     elif method in {"qwen_cot", "cot"}:
         decision, stats = run_cot(llm, transcript)
     else:

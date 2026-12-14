@@ -21,9 +21,11 @@
         <label class="method">
           推理方式
           <select id="method" name="method">
-            <option value="qwen_deliberate" selected>Qwen · Arbor Deliberation</option>
-            <option value="qwen_cot">Qwen-CoT</option>
-            <option value="qwen_direct">Qwen-Direct</option>
+            <option value="pipeline_v2" selected>Arbor Anamnesis（默认）</option>
+            <option value="qwen_direct">Direct</option>
+            <option value="safety_pipeline">仅危险信号规则</option>
+            <option value="qwen_deliberate">Arbor Deliberation（可选）</option>
+            <option value="qwen_cot">CoT</option>
           </select>
         </label>
         <textarea id="message" rows="3" placeholder="请描述您的不适（症状、时间、加重缓解因素等）" required></textarea>

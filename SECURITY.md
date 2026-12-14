@@ -6,4 +6,4 @@
 
 ## Secrets
 
-勿提交 `.env`、API Key 或院内凭证。推理服务使用环境变量：`AA_LLM_BASE_URL`、`AA_LLM_API_KEY`、`AA_LLM_MODEL` 等。
+勿提交 `.env`、API Key 或院内凭证。推理相关环境变量完整列表见 [`docs/INSTALL.md`](docs/INSTALL.md)（`AA_LLM_BASE_URL`、`AA_LLM_API_KEY`、`AA_LLM_MODEL` 等）。

@@ -1,3 +1,8 @@
+# Core runtime: API, mock eval, scorecard (no GPU / no model weights).
+#   pip install -r requirements.txt
+# Optional local Qwen / public dataset download scripts:
+#   see requirements-llm.txt and docs/INSTALL.md
+
 pydantic>=2.6
 fastapi>=0.115
 uvicorn[standard]>=0.30
@@ -8,4 +13,3 @@ numpy>=1.26
 pyyaml>=6.0
 rich>=13.7
 typer>=0.12
-orjson>=3.10

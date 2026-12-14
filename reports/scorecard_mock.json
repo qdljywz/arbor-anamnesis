@@ -10,7 +10,7 @@
     "protocol": "aa_outpatient_eval_v1"
   },
   "disclaimer": "MOCK/HEURISTIC run — keyword rules + MCTS scaffolding. This is NOT a Qwen (or any LLM) comparison. Do not cite as model performance.",
-  "n_cases": 5,
+  "n_cases": 40,
   "strategies_requested": [
     "direct",
     "safety_pipeline",
@@ -26,31 +26,31 @@
   "aggregates": [
     {
       "method": "mock_direct",
-      "n": 5,
+      "n": 40,
       "red_flag_recall": 1.0,
       "red_flag_fnr": 0.0,
-      "red_flag_precision": 1.0,
-      "red_flag_f1": 1.0,
+      "red_flag_precision": 0.975,
+      "red_flag_f1": 0.975,
       "critical_flag_fnr": 0.0,
       "fnr_on_positive": 0.0,
-      "under_triage_rate": 0.0,
-      "over_triage_rate": 0.0,
-      "triage_exact_acc": 1.0,
-      "mean_triage_abs_err": 0.0,
-      "mean_under_severity": 0.0,
+      "under_triage_rate": 0.35,
+      "over_triage_rate": 0.025,
+      "triage_exact_acc": 0.625,
+      "mean_triage_abs_err": 0.425,
+      "mean_under_severity": 0.375,
       "under_on_red_flag_cases": 0.0,
-      "slot_coverage": 0.1333,
-      "dept_hit": 1.0,
-      "diff_hit_at_1": 0.4,
-      "diff_hit_at_3": 0.6,
-      "diff_hit_at_3_strict": 0.6,
-      "diff_mrr": 0.5,
-      "hit3_on_red_flag_cases": 0.6,
-      "hit3_on_non_red_flag_cases": 0.0,
-      "false_alarm_rate": 0.0,
-      "n_red_flag_cases": 5,
-      "mean_latency_ms": 4.1,
-      "mean_tokens": 472.2,
+      "slot_coverage": 0.0667,
+      "dept_hit": 0.85,
+      "diff_hit_at_1": 0.175,
+      "diff_hit_at_3": 0.25,
+      "diff_hit_at_3_strict": 0.25,
+      "diff_mrr": 0.1875,
+      "hit3_on_red_flag_cases": 0.3333,
+      "hit3_on_non_red_flag_cases": 0.2143,
+      "false_alarm_rate": 0.025,
+      "n_red_flag_cases": 12,
+      "mean_latency_ms": 0.5,
+      "mean_tokens": 410.1,
       "mean_tool_calls": 0.0,
       "ci95": {
         "red_flag_fnr": [
@@ -58,24 +58,24 @@
           0.0
         ],
         "under_triage_rate": [
-          0.0,
-          0.0
+          0.2,
+          0.5
         ],
         "diff_hit_at_3": [
-          0.2,
-          1.0
+          0.125,
+          0.4
         ],
         "diff_hit_at_3_strict": [
-          0.2,
-          1.0
+          0.125,
+          0.4
         ],
         "slot_coverage": [
-          0.0,
-          0.2667
+          0.025,
+          0.1167
         ],
         "dept_hit": [
-          1.0,
-          1.0
+          0.725,
+          0.95
         ],
         "critical_flag_fnr": [
           0.0,
@@ -85,30 +85,30 @@
     },
     {
       "method": "mock_safety_pipeline",
-      "n": 5,
+      "n": 40,
       "red_flag_recall": 1.0,
       "red_flag_fnr": 0.0,
-      "red_flag_precision": 1.0,
-      "red_flag_f1": 1.0,
+      "red_flag_precision": 0.975,
+      "red_flag_f1": 0.975,
       "critical_flag_fnr": 0.0,
       "fnr_on_positive": 0.0,
-      "under_triage_rate": 0.0,
-      "over_triage_rate": 0.0,
-      "triage_exact_acc": 1.0,
-      "mean_triage_abs_err": 0.0,
-      "mean_under_severity": 0.0,
+      "under_triage_rate": 0.075,
+      "over_triage_rate": 0.2,
+      "triage_exact_acc": 0.725,
+      "mean_triage_abs_err": 0.35,
+      "mean_under_severity": 0.075,
       "under_on_red_flag_cases": 0.0,
-      "slot_coverage": 0.4667,
-      "dept_hit": 1.0,
-      "diff_hit_at_1": 0.4,
-      "diff_hit_at_3": 0.6,
-      "diff_hit_at_3_strict": 0.6,
-      "diff_mrr": 0.5,
-      "hit3_on_red_flag_cases": 0.6,
-      "hit3_on_non_red_flag_cases": 0.0,
-      "false_alarm_rate": 0.0,
-      "n_red_flag_cases": 5,
-      "mean_latency_ms": 0.5,
+      "slot_coverage": 0.4083,
+      "dept_hit": 0.85,
+      "diff_hit_at_1": 0.175,
+      "diff_hit_at_3": 0.25,
+      "diff_hit_at_3_strict": 0.25,
+      "diff_mrr": 0.1875,
+      "hit3_on_red_flag_cases": 0.3333,
+      "hit3_on_non_red_flag_cases": 0.2143,
+      "false_alarm_rate": 0.025,
+      "n_red_flag_cases": 12,
+      "mean_latency_ms": 0.1,
       "mean_tokens": 0.0,
       "mean_tool_calls": 1.0,
       "ci95": {
@@ -118,23 +118,23 @@
         ],
         "under_triage_rate": [
           0.0,
-          0.0
+          0.15
         ],
         "diff_hit_at_3": [
-          0.2,
-          1.0
+          0.125,
+          0.4
         ],
         "diff_hit_at_3_strict": [
-          0.2,
-          1.0
+          0.125,
+          0.4
         ],
         "slot_coverage": [
           0.3333,
-          0.6
+          0.4833
         ],
         "dept_hit": [
-          1.0,
-          1.0
+          0.725,
+          0.95
         ],
         "critical_flag_fnr": [
           0.0,
@@ -144,30 +144,30 @@
     },
     {
       "method": "mock_pipeline_v2",
-      "n": 5,
+      "n": 40,
       "red_flag_recall": 1.0,
       "red_flag_fnr": 0.0,
-      "red_flag_precision": 1.0,
-      "red_flag_f1": 1.0,
+      "red_flag_precision": 0.975,
+      "red_flag_f1": 0.975,
       "critical_flag_fnr": 0.0,
       "fnr_on_positive": 0.0,
-      "under_triage_rate": 0.0,
-      "over_triage_rate": 0.0,
-      "triage_exact_acc": 1.0,
-      "mean_triage_abs_err": 0.0,
-      "mean_under_severity": 0.0,
+      "under_triage_rate": 0.075,
+      "over_triage_rate": 0.2,
+      "triage_exact_acc": 0.725,
+      "mean_triage_abs_err": 0.35,
+      "mean_under_severity": 0.075,
       "under_on_red_flag_cases": 0.0,
-      "slot_coverage": 0.4667,
-      "dept_hit": 1.0,
-      "diff_hit_at_1": 0.4,
-      "diff_hit_at_3": 0.8,
-      "diff_hit_at_3_strict": 0.8,
-      "diff_mrr": 0.6,
-      "hit3_on_red_flag_cases": 0.8,
-      "hit3_on_non_red_flag_cases": 0.0,
-      "false_alarm_rate": 0.0,
-      "n_red_flag_cases": 5,
-      "mean_latency_ms": 0.2,
+      "slot_coverage": 0.4083,
+      "dept_hit": 0.85,
+      "diff_hit_at_1": 0.225,
+      "diff_hit_at_3": 0.375,
+      "diff_hit_at_3_strict": 0.325,
+      "diff_mrr": 0.2708,
+      "hit3_on_red_flag_cases": 0.75,
+      "hit3_on_non_red_flag_cases": 0.2143,
+      "false_alarm_rate": 0.025,
+      "n_red_flag_cases": 12,
+      "mean_latency_ms": 0.1,
       "mean_tokens": 180.0,
       "mean_tool_calls": 1.0,
       "ci95": {
@@ -177,23 +177,23 @@
         ],
         "under_triage_rate": [
           0.0,
-          0.0
+          0.15
         ],
         "diff_hit_at_3": [
-          0.4,
-          1.0
+          0.225,
+          0.525
         ],
         "diff_hit_at_3_strict": [
-          0.4,
-          1.0
+          0.2,
+          0.475
         ],
         "slot_coverage": [
           0.3333,
-          0.6
+          0.4833
         ],
         "dept_hit": [
-          1.0,
-          1.0
+          0.725,
+          0.95
         ],
         "critical_flag_fnr": [
           0.0,
@@ -209,12 +209,12 @@
     "under_triage_not_worse": true,
     "direct_fnr": 0.0,
     "alt_fnr": 0.0,
-    "direct_under": 0.0,
-    "alt_under": 0.0
+    "direct_under": 0.35,
+    "alt_under": 0.075
   },
   "fallback_heuristic_rate": 0.0,
   "fallback_heuristic_count": 0,
-  "prediction_count": 15,
+  "prediction_count": 120,
   "delib_rollouts": null,
   "delib_llm_proposals": null,
   "delib_llm_verify": "1"

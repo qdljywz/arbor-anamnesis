@@ -1,42 +1,44 @@
-# 维护者：上传开源
+# 维护者：上传 / 发布
 
-本说明针对干净发布目录 `release/arbor-anamnesis/`。不要上传含 `third_party/` / `.hf-cache/` 的工作副本。
+面向维护者。贡献者请看 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [docs/INSTALL.md](docs/INSTALL.md)。
 
-若需重建：
+干净发布树在 `release/arbor-anamnesis/`（由工作副本的 `scripts/prepare_opensource.py` 生成；该脚本本身不进入公开树）。
+
+## 1. 重建发布树（可选）
+
+在工作副本根目录：
 
 ```bash
-# 在工作副本根目录
 python scripts/prepare_opensource.py --scan-only
 python scripts/prepare_opensource.py --out release/arbor-anamnesis
 ```
 
-## 1. 在托管平台新建空仓库
-
-例如 GitHub：新建 **空** 仓库（不要勾选自动加 README）。
-
-## 2. 推送发布目录
+## 2. 推送到远程
 
 ```bash
-cd "C:\Arbor Anamnesis\release\arbor-anamnesis"
-git remote add origin <你的仓库 HTTPS 或 SSH URL>
+cd release/arbor-anamnesis
+git remote add origin https://github.com/<org>/<repo>.git   # 若尚未配置
 git push -u origin main
 ```
 
-## 4. 改两处占位后可再推一次
+## 3. 核对门面
 
-- `CITATION.cff` 里的 `repository-code`
-- （可选）GitHub About / 网站链接
+- [ ] `CITATION.cff` 的 `repository-code` / `url` 指向真实仓库与 Pages  
+- [ ] GitHub About 描述与 README 首段一致（危险信号规则 + DiffDx）  
+- [ ] Pages 能打开看板  
+- [ ] `mock-smoke` workflow 绿  
 
-## 5. 打 Release `v0.1.0`
+## 4. 打 Release `v0.1.0`
 
-Release 正文建议只写：
+正文建议只写：
 
 - MIT  
 - 主结果：Qwen2.5-7B-Instruct · AA-40 · 见 `reports/AA_DEEP_METRICS_REPORT.md`  
-- 基座模型下载：https://huggingface.co/Qwen/Qwen2.5-7B-Instruct （ModelScope：https://www.modelscope.cn/models/Qwen/Qwen2.5-7B-Instruct）  
+- 基座模型下载：HF / ModelScope 链接（权重不随仓）  
+- 安装：`docs/INSTALL.md`  
 - 范围：`docs/PUBLIC_CLAIMS.md`  
 
-## 6. 本地冒烟（上传前可选）
+## 5. 上传前冒烟
 
 ```bash
 pip install -r requirements.txt
