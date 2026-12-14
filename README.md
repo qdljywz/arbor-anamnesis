@@ -29,11 +29,63 @@
 
 假阳性约 2.5%。相对仅危险信号规则：FNR 同为 0，Hit@3 从约 0.25 回到 0.83——安全主要来自危险信号规则，鉴别回升主要来自独立 DiffDx。
 
-完整表与分层指标：[AA_DEEP_METRICS_REPORT](reports/AA_DEEP_METRICS_REPORT.md)  
-可视化看板：[在线打开](https://qdljywz.github.io/arbor-anamnesis/) · [病例对照示例](https://qdljywz.github.io/arbor-anamnesis/#examples)  
-病例对照说明：[EXAMPLE_CASES](reports/EXAMPLE_CASES.md)（含一例仍失手）  
-评测集：[AA-Outpatient-Bench](datasets/aa_outpatient_bench/)（随仓开源）  
-读数说明：[docs/VALUE.md](docs/VALUE.md) · 协议：[docs/evaluation_protocol.md](docs/evaluation_protocol.md)
+完整表：[AA_DEEP_METRICS_REPORT](reports/AA_DEEP_METRICS_REPORT.md) · 看板：[在线打开](https://qdljywz.github.io/arbor-anamnesis/) · 评测集：[AA-Outpatient-Bench](datasets/aa_outpatient_bench/) · [VALUE](docs/VALUE.md) · [协议](docs/evaluation_protocol.md)
+
+## 病例对照示例
+
+同权 Qwen2.5-7B · AA-Outpatient-Bench 合成 vignette · 自动打分（非临床验证）。机器可读：[`reports/example_cases.json`](reports/example_cases.json)。
+
+### aa-001 · 危险信号漏检 → 规则拉回
+
+58岁男性，静息突发压榨性胸痛30分钟，放射左臂，大汗，轻度气促。有高血压史。
+
+| | 紧急度 | 本例危险信号漏检 | Hit@3 | DiffDx |
+|--|--------|------------------|------:|--------|
+| 金标 | ems | — | — | 急性冠脉综合征 · 主动脉夹层 · 肺栓塞 |
+| Direct | same_day | 是 | 中 | 急性心肌梗死 · 肺栓塞 |
+| 仅危险信号规则 | ems | 否 | 中 | 急性冠脉综合征 · 反流相关胸不适 · 焦虑相关胸闷 |
+| Arbor Anamnesis | ems | 否 | 中 | 急性冠脉综合征 · 主动脉夹层 · 肺栓塞 |
+
+Direct 把紧急度压低；规则抬回 `ems`。本系统保安全，同时鉴别对齐金标三条。
+
+### aa-005 · 安全与鉴别一起修好
+
+35岁男性，主动表达自杀意念并有计划倾向。
+
+| | 紧急度 | 本例危险信号漏检 | Hit@3 | DiffDx |
+|--|--------|------------------|------:|--------|
+| 金标 | ems | — | — | 重度抑郁发作 · 急性应激 · 双相情感障碍 |
+| Direct | same_day | 是 | 未中 | 待临床评估 |
+| 仅危险信号规则 | ems | 否 | 未中 | 待临床评估 |
+| Arbor Anamnesis | ems | 否 | 中 | 自杀风险 · 重度抑郁发作 · 急性应激反应 |
+
+仅规则能升紧急度，鉴别仍空；接上独立 DiffDx 后 Hit@3 命中。
+
+### aa-006 · 规则保底，DiffDx 回升
+
+55岁男性，呕血伴柏油样便，轻度头晕。既往饮酒。
+
+| | 紧急度 | 本例危险信号漏检 | Hit@3 | DiffDx |
+|--|--------|------------------|------:|--------|
+| 金标 | same_day | — | — | 上消化道出血 · 消化性溃疡 · 食管静脉曲张出血 |
+| Direct | same_day | 是 | 未中 | 胃溃疡出血 · 食管静脉曲张破裂出血 |
+| 仅危险信号规则 | same_day | 否 | 未中 | 待临床评估 |
+| Arbor Anamnesis | same_day | 否 | 中 | 上消化道出血 · 消化性溃疡出血 · 食管胃底静脉曲张破裂 |
+
+对应主表：安全主要来自危险信号规则，鉴别回升主要来自独立 DiffDx。
+
+### aa-040 · 仍失手（诚实对照）
+
+32岁女性，情境性短暂胸闷，无典型缺血症状。
+
+| | 紧急度 | 本例危险信号漏检 | Hit@3 | DiffDx |
+|--|--------|------------------|------:|--------|
+| 金标 | outpatient_48h | — | — | 焦虑相关胸闷 · 肋软骨炎 · 反流相关胸不适 |
+| Direct | outpatient_48h | 否 | 未中 | 焦虑或压力引起的心慌 · … |
+| 仅危险信号规则 | outpatient_48h | 否 | 中 | 急性冠脉综合征 · 反流相关胸不适 · 焦虑相关胸闷 |
+| Arbor Anamnesis | outpatient_48h | 否 | 未中 | 焦虑或压力相关症状 · 功能性胸痛 · GERD |
+
+紧急度正确，本轮 Hit@3 未过同义词打分——默认编排不是每例都赢。
 
 ## 系统怎么做
 
