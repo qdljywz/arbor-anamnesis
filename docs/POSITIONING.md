@@ -9,7 +9,7 @@ Arbor Anamnesis 把这件事当成编排问题来做，而不是再堆一轮提�
 
 ## 我们给出的解法
 
-默认路径 `pipeline_v2`：
+默认路径是 **红旗闸门 + 独立 DiffDx**：
 
 1. 规则负责红旗与紧急度下限（强弱关键词、严重度线索、软升级）  
 2. LLM 在闸门之后单独生成 DiffDx  
@@ -25,7 +25,7 @@ AA-Outpatient-Bench（随仓开源）+ scorecard。主表在 **Qwen2.5-7B-Instru
 ## 默认流程
 
 ```text
-主诉 → 红旗 → 紧急度 / 科室 → DiffDx（pipeline_v2）
+主诉 → 红旗 → 紧急度 / 科室 → DiffDx
       → （可选）Deliberation
       → 患者说明
 ```
@@ -39,7 +39,7 @@ AA-Outpatient-Bench（随仓开源）+ scorecard。主表在 **Qwen2.5-7B-Instru
 
 | 名称 | 含义 |
 |------|------|
-| Arbor Anamnesis | 本仓库 / 系统 |
+| Arbor Anamnesis | 本系统 / 本仓库；默认即「闸门 + 独立 DiffDx」 |
 | Arbor Deliberation | 可选测试时搜索 |
 | AA-Outpatient-Bench | 预问诊评测集 |
-| pipeline_v2 | 默认主策略 |
+| `pipeline_v2` | 代码与 scorecard 里的默认策略 ID，不是对外产品名 |
