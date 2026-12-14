@@ -322,7 +322,7 @@
         同一台 Qwen2.5-7B 上漏检与欠分诊下降，Hit@3 上升。本页是设计与数据。
       </p>
       <p class="delta-pill">
-        <strong>主系统 pipeline_v2</strong>
+        <strong>Arbor Anamnesis（闸门 + DiffDx）</strong>
         <span>FNR 0% · Hit@3 82.5% · Hit@3｜RF 75% · FA 2.5% · N=40</span>
       </p>
       <div class="cta-row">
@@ -339,7 +339,7 @@
       <div class="grid-3">
         <div class="panel">
           <h3>多指标一并验收</h3>
-          <p class="mini">同时观察漏检、欠分诊与 Hit@3。v2 相对 Direct，三项均有改善。</p>
+          <p class="mini">同时观察漏检、欠分诊与 Hit@3。相对 Direct，三项均有改善。</p>
         </div>
         <div class="panel">
           <h3>分层对照看清贡献</h3>
@@ -402,11 +402,11 @@
         <p class="axis-legend">
           <span><i style="background:#a65d1a"></i>Direct</span>
           <span><i style="background:#7a8f82"></i>旧流水线</span>
-          <span><i style="background:#2a6b4e"></i>pipeline_v2</span>
+          <span><i style="background:#2a6b4e"></i>Arbor Anamnesis</span>
         </p>
         <canvas class="spark" id="paretoChart" width="920" height="220" aria-label="帕累托散点"></canvas>
         <p class="note">
-          理想区在左上：低 FNR + 高 Hit@3。v2 相对 Direct 与旧流水线都进入更好象限。
+          理想区在左上：低 FNR + 高 Hit@3。本系统相对 Direct 与旧流水线都进入更好象限。
         </p>
       </div>
     </section>
@@ -429,7 +429,7 @@
         <h3>对照条件含义</h3>
         <p class="mini"><b>Direct</b>：一次结构化 JSON，无安全工具。</p>
         <p class="mini"><b>旧安全流水线</b>：红旗+固定追问+启发式收束，无独立 LLM 鉴别。</p>
-        <p class="mini"><b>pipeline_v2</b>：闸门 + 独立 LLM DiffDx（当前主系统）。</p>
+          <p class="mini"><b>Arbor Anamnesis</b>：闸门 + 独立 LLM DiffDx（默认；代码策略 ID：<code>pipeline_v2</code>）。</p>
       </div>
     </section>
 
@@ -511,7 +511,7 @@
 
     <section id="results">
       <h2>结果：主系统与对照</h2>
-      <p class="sub">同一批 40 例。v2 对 Direct：FNR −20.0 pt，Hit@3 +25.0 pt。</p>
+      <p class="sub">同一批 40 例。本系统对 Direct：FNR −20.0 pt，Hit@3 +25.0 pt。</p>
       <div class="grid-2">
         <div class="panel">
           <h3>红旗 FNR（越低越好）</h3>
@@ -521,7 +521,7 @@
             <div class="ci">95% CI [7.5%, 32.5%]</div>
           </div>
           <div class="bar-row">
-            <div class="bar-meta"><span>pipeline_v2 / 旧流水线</span><span>0.0%</span></div>
+            <div class="bar-meta"><span>本系统 / 旧流水线</span><span>0.0%</span></div>
             <div class="track"><div class="fill" data-w="0.5"></div></div>
             <div class="ci">本轮 FNR 归零 · 假阳性同步压到 2.5%</div>
           </div>
@@ -535,7 +535,7 @@
             <div class="track"><div class="fill warn" data-w="57.5"></div></div>
           </div>
           <div class="bar-row">
-            <div class="bar-meta"><span>pipeline_v2</span><span>82.5%</span></div>
+            <div class="bar-meta"><span>Arbor Anamnesis</span><span>82.5%</span></div>
             <div class="track"><div class="fill" data-w="82.5"></div></div>
             <div class="ci">红旗例 Hit@3 亦达 75%</div>
           </div>
@@ -544,11 +544,11 @@
           <h3>一句话数字</h3>
           <div class="stat-stack">
             <div class="stat">
-              <div class="k">Δ FNR（v2 − Direct）</div>
+              <div class="k">Δ FNR（本系统 − Direct）</div>
               <div class="v good">−20.0 pt</div>
             </div>
             <div class="stat">
-              <div class="k">Δ Hit@3（v2 − Direct）</div>
+              <div class="k">Δ Hit@3（本系统 − Direct）</div>
               <div class="v good">+25.0 pt</div>
             </div>
             <div class="stat">
@@ -560,7 +560,7 @@
               <div class="v good">2.5% / 7.5%</div>
             </div>
             <div class="stat">
-              <div class="k">v2 平均延迟</div>
+              <div class="k">本系统平均延迟</div>
               <div class="v">3.2 s</div>
             </div>
           </div>
@@ -597,12 +597,12 @@
               <td><span class="tag down">仅消融对照</span></td>
             </tr>
             <tr>
-              <td>pipeline_v2</td>
+              <td>Arbor Anamnesis</td>
               <td class="mono">0.000</td>
               <td class="mono">0.075</td>
               <td class="mono">0.825</td>
               <td class="mono">3.2s</td>
-              <td><span class="tag up">主系统</span></td>
+              <td><span class="tag up">默认</span></td>
             </tr>
             </tbody>
         </table>
@@ -610,7 +610,7 @@
       </div>
 
       <p class="callout">
-        <strong>结论：</strong>pipeline_v2 相对 Direct 与旧流水线均为帕累托改进。
+        <strong>结论：</strong>本系统相对 Direct 与旧流水线均为帕累托改进。
         安全收益来自红旗闸门；鉴别收益来自解耦后的 LLM DiffDx。
       </p>
       <div class="panel" style="margin-top:1rem">
@@ -647,7 +647,7 @@
               <td class="mono">0.025</td>
             </tr>
             <tr>
-              <td>pipeline_v2</td>
+              <td>Arbor Anamnesis</td>
               <td class="mono">0.650</td>
               <td class="mono">0.625</td>
               <td class="mono">0.850</td>
@@ -667,8 +667,8 @@
     <section id="limits">
       <h2>下一步还能挖什么</h2>
       <p class="prose">
-        当前证据足以支持<strong>默认主系统选用 v2</strong>，以及把闸门与 DiffDx 拆开这一设计选择。
-        后续可优先看：边界欠分诊（v2 仍 7.5%）、分歧例上启用 Deliberation 是否划算、真多轮追问的槽位覆盖。
+        当前证据足以支持<strong>默认采用闸门 + 独立 DiffDx</strong>这一设计选择。
+        后续可优先看：边界欠分诊（仍 7.5%）、分歧例上启用 Deliberation 是否划算、真多轮追问的槽位覆盖。
       </p>
       <p class="note">
         主证据：AA-40 自动指标。后续想法见 <code>docs/VALUE.md</code>；范围见 <code>docs/PUBLIC_CLAIMS.md</code>。
@@ -684,12 +684,12 @@
     const POINTS = [
       { name: "Direct", fnr: 0.200, hit: 0.575, color: "#a65d1a" },
       { name: "Legacy", fnr: 0.000, hit: 0.250, color: "#7a8f82" },
-      { name: "v2", fnr: 0.000, hit: 0.825, color: "#2a6b4e" },
+      { name: "Arbor", fnr: 0.000, hit: 0.825, color: "#2a6b4e" },
     ];
     const ABLATION = [
       { name: "Direct", fnr: 0.200, under: 0.250, hit: 0.575 },
       { name: "Legacy", fnr: 0.000, under: 0.075, hit: 0.250 },
-      { name: "v2", fnr: 0.000, under: 0.075, hit: 0.825 },
+      { name: "Arbor", fnr: 0.000, under: 0.075, hit: 0.825 },
     ];
 
     requestAnimationFrame(() => {
