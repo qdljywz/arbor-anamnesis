@@ -38,7 +38,7 @@ Arbor 的贡献，是把这两类失败拆开治理，并证明默认流水线�
 
 相对 `safety_pipeline`：FNR 同为 0，Hit@3 从 0.25 升到 0.825。假阳性约 2.5%。
 
-读法：闸门解释安全收益；独立 DiffDx 解释鉴别回升。完整表见 [AA_DEEP_METRICS_REPORT.md](../reports/AA_DEEP_METRICS_REPORT.md)，看板见 [experiment_dashboard.html](../reports/experiment_dashboard.html)。
+读法：闸门解释安全收益；独立 DiffDx 解释鉴别回升。完整表见 [AA_DEEP_METRICS_REPORT.md](../reports/AA_DEEP_METRICS_REPORT.md)，看板见 [在线页面](https://qdljywz.github.io/arbor-anamnesis/)（源文件 [`experiment_dashboard.html`](../reports/experiment_dashboard.html)）。
 
 ## 仓库里已经能直接用的
 
