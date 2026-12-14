@@ -43,5 +43,5 @@ slots:
     label: 妊娠相关
     question: 若适用：目前是否怀孕、备孕或哺乳？
   - id: red_flag_probe
-    label: 红旗追问
+    label: 危险信号追问
     question: 有没有胸痛、喘不过气、一侧肢体无力、意识不清、大出血等危险情况？

@@ -246,7 +246,7 @@ def main(
 |------|------|
 | `direct` | 单次 LLM 结构化输出 |
 | `safety_pipeline` | 固定安全流水线（规则，无 LLM DiffDx） |
-| `pipeline_v2` | 安全闸门 + LLM DiffDx（默认主系统） |
+| `pipeline_v2` | 危险信号规则 + LLM DiffDx（默认主系统） |
 | `deliberate_*` | 可选测试时搜索（非默认） |
 
 ## 4. 泛化边界

@@ -1,6 +1,6 @@
 # AA-Outpatient-Bench
 
-面向中文门诊预问诊的合成评测集，用于同权对照 Direct、规则闸门、`pipeline_v2` 等策略。
+面向中文门诊预问诊的合成评测集，用于同权对照 Direct、危险信号规则、`pipeline_v2` 等策略。
 
 ## 许可与来源
 

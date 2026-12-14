@@ -115,7 +115,7 @@ class MockLLMClient:
             return self._decision_json(user, method_hint="direct")
         if "chain_of_thought" in system:
             # CoT then JSON
-            return "思考：先筛红旗再分诊。\n" + self._decision_json(user, method_hint="cot")
+            return "思考：先筛危险信号再分诊。\n" + self._decision_json(user, method_hint="cot")
         return self._decision_json(user, method_hint="mock")
 
     def _propose_action(self, user: str) -> str:
@@ -127,7 +127,7 @@ class MockLLMClient:
             return json.dumps(
                 {
                     "action_type": "check_red_flag",
-                    "rationale": "检测到可能红旗关键词",
+                    "rationale": "检测到可能危险信号关键词",
                 },
                 ensure_ascii=False,
             )

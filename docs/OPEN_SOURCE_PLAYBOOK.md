@@ -7,7 +7,7 @@
 | 决策 | 选择 |
 |------|------|
 | 品类 | 中文门诊预问诊 / 分诊引导 |
-| 默认系统 | Arbor Anamnesis = 闸门 + 解耦 DiffDx（策略 ID `pipeline_v2`） |
+| 默认系统 | Arbor Anamnesis = 危险信号规则 + 解耦 DiffDx（策略 ID `pipeline_v2`） |
 | 可选增强 | Arbor Deliberation（硬例加时） |
 | 证据主场 | AA-Outpatient-Bench 同权对照 |
 | 叙事核心 | 安全与鉴别可同时改善（见 `VALUE.md`） |

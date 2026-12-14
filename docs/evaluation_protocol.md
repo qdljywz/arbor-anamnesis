@@ -9,8 +9,8 @@
 | 策略 | 说明 |
 |------|------|
 | `direct` | 单次结构化输出 |
-| `safety_pipeline` | 规则闸门为主，无独立 LLM DiffDx |
-| `pipeline_v2` | 闸门 + 独立 DiffDx（默认主系统） |
+| `safety_pipeline` | 危险信号规则为主，无独立 LLM DiffDx |
+| `pipeline_v2` | 危险信号规则 + 独立 DiffDx（默认主系统） |
 | `deliberate_*` | 可选测试时搜索 |
 
 `mode=mock` 只用关键词启发式冒烟，方法名会记为 `mock_*`，不能写成真实模型结果。
@@ -34,8 +34,8 @@
 4. Red-flag Precision / F1、Critical-flag FNR、阳性子集 FNR  
 5. Over-triage、triage absolute error、under-severity  
 6. DiffDx Hit@1、Hit@3 strict、MRR  
-7. Dept hit、Slot coverage、无金标红旗时的假阳性率  
-8. 分层：红旗病例 vs 非红旗病例的 Hit@3 / 欠分诊  
+7. Dept hit、Slot coverage、无金标危险信号时的假阳性率  
+8. 分层：危险信号病例 vs 非危险信号病例的 Hit@3 / 欠分诊  
 9. 延迟 / token / 工具调用  
 
 报告须含 **bootstrap 95% CI**。数据说明见 `reports/DATA_AUTHORITY.md`。
@@ -62,7 +62,7 @@ python -m eval.run_aa_innov --limit 40 --strategies direct,safety_pipeline,pipel
 
 相对同一模型的 `direct`：
 
-- `pipeline_v2` 的红旗 FNR **不升高且宜下降**
+- `pipeline_v2` 的危险信号 FNR **不升高且宜下降**
 - 欠分诊 **不恶化**
 - DiffDx Hit@3 **上升**
 

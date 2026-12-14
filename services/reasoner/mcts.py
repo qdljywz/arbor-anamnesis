@@ -223,7 +223,7 @@ class DeliberationReasoner:
 
         if ActionType.CHECK_RED_FLAG not in done_types:
             actions.append(
-                ReasonerAction(action_type=ActionType.CHECK_RED_FLAG, rationale="优先筛查红旗")
+                ReasonerAction(action_type=ActionType.CHECK_RED_FLAG, rationale="优先筛查危险信号")
             )
 
         for sid in self.PRIORITY_SLOTS:

@@ -318,12 +318,12 @@
     <header class="hero">
       <p class="mark">Arbor Anamnesis</p>
       <p class="lede">
-        预问诊里，安全和有用经常互相挤压。把红旗交给规则、鉴别交给模型之后，
+        预问诊里，安全和有用经常互相挤压。把危险信号交给规则、鉴别交给模型之后，
         同一台 Qwen2.5-7B 上漏检与欠分诊下降，Hit@3 上升。本页是设计与数据。
       </p>
       <p class="delta-pill">
-        <strong>Arbor Anamnesis（闸门 + DiffDx）</strong>
-        <span>FNR 0% · Hit@3 82.5% · Hit@3｜RF 75% · FA 2.5% · N=40</span>
+        <strong>Arbor Anamnesis（危险信号规则 + DiffDx）</strong>
+        <span>FNR 0% · Hit@3 82.5% · Hit@3｜危险信号 75% · FA 2.5% · N=40</span>
       </p>
       <div class="cta-row">
         <a class="cta" href="#features">优势与特点</a>
@@ -335,7 +335,7 @@
 
     <section id="features">
       <h2>设计要点</h2>
-      <p class="sub">规则负责红旗，模型负责鉴别；默认采用流水线；评测指标按门诊预问诊设定。</p>
+      <p class="sub">规则负责危险信号，模型负责鉴别；默认采用流水线；评测指标按门诊预问诊设定。</p>
       <div class="grid-3">
         <div class="panel">
           <h3>多指标一并验收</h3>
@@ -350,16 +350,16 @@
           <p class="mini">当前设定下测试时搜索延迟更高且未稳定更优，故默认保留流水线。</p>
         </div>
         <div class="panel">
-          <h3>红旗规则可调节</h3>
-          <p class="mini">强弱关键词与严重度线索并用；FNR 为 0 时假阳性约 2.5%，红旗例 Hit@3 约 75%。</p>
+          <h3>危险信号规则可调节</h3>
+          <p class="mini">强弱关键词与严重度线索并用；FNR 为 0 时假阳性约 2.5%，危险信号例 Hit@3 约 75%。</p>
         </div>
         <div class="panel">
           <h3>评测与任务一致</h3>
-          <p class="mini">AA-Outpatient-Bench 覆盖紧急度、红旗、鉴别与科室，不以选择题成绩替代。</p>
+          <p class="mini">AA-Outpatient-Bench 覆盖紧急度、危险信号、鉴别与科室，不以选择题成绩替代。</p>
         </div>
         <div class="panel">
           <h3>知识面可版本对照</h3>
-          <p class="mini">红旗与科室等写入 YAML；scorecard 记录版本，便于比较修改前后结果。</p>
+          <p class="mini">危险信号与科室等写入 YAML；scorecard 记录版本，便于比较修改前后结果。</p>
         </div>
       </div>
     </section>
@@ -370,7 +370,7 @@
       <div class="grid-3">
         <div class="panel">
           <h3>安全</h3>
-          <p class="mini">红旗漏检 (FNR) 与欠分诊要低：漏了胸痛、卒中等信号，后面都错。</p>
+          <p class="mini">危险信号漏检 (FNR) 与欠分诊要低：漏了胸痛、卒中等信号，后面都错。</p>
         </div>
         <div class="panel">
           <h3>鉴别</h3>
@@ -383,7 +383,7 @@
       </div>
       <p class="callout warn">
         早期只加压安全时，FNR 很好，但 Hit@3 会掉到约 25%（旧流水线）。
-        只追鉴别时，又可能漏红旗。所以验收不能只看单指标。
+        只追鉴别时，又可能漏危险信号。所以验收不能只看单指标。
       </p>
     </section>
 
@@ -412,11 +412,11 @@
     </section>
 
     <section id="design">
-      <h2>设计：闸门与鉴别解耦</h2>
-      <p class="sub">主系统用流水线拆开闸门与 DiffDx；Arbor Deliberation 只作为可选加时。</p>
+      <h2>设计：危险信号规则与鉴别解耦</h2>
+      <p class="sub">主系统用流水线拆开危险信号规则与 DiffDx；Arbor Deliberation 只作为可选加时。</p>
       <div class="flow">
         <div class="step"><b>1 · 同权</b><span>本地 Qwen2.5-7B 冻结权重</span></div>
-        <div class="step"><b>2 · 安全闸门</b><span>红旗关键词工具强制 urgency / 科室</span></div>
+        <div class="step"><b>2 · 危险信号规则</b><span>危险信号关键词工具强制 urgency / 科室</span></div>
         <div class="step"><b>3 · LLM DiffDx</b><span>独立一轮生成 top-3 鉴别</span></div>
         <div class="step"><b>4 · 组装输出</b><span>患者话术 + 免责声明</span></div>
         <div class="step"><b>5 · 可选慢路径</b><span>仅硬例抽检，不默认全量</span></div>
@@ -428,8 +428,8 @@
       <div class="panel" style="margin-top:1rem">
         <h3>对照条件含义</h3>
         <p class="mini"><b>Direct</b>：一次结构化 JSON，无安全工具。</p>
-        <p class="mini"><b>旧安全流水线</b>：红旗+固定追问+启发式收束，无独立 LLM 鉴别。</p>
-          <p class="mini"><b>Arbor Anamnesis</b>：闸门 + 独立 LLM DiffDx（默认；代码策略 ID：<code>pipeline_v2</code>）。</p>
+        <p class="mini"><b>旧安全流水线</b>：危险信号+固定追问+启发式收束，无独立 LLM 鉴别。</p>
+          <p class="mini"><b>Arbor Anamnesis</b>：危险信号规则 + 独立 LLM DiffDx（默认；代码策略 ID：<code>pipeline_v2</code>）。</p>
       </div>
     </section>
 
@@ -439,17 +439,17 @@
       <div class="grid-2">
         <div class="panel">
           <h3>核心验收</h3>
-          <p class="mini"><b>红旗 FNR</b>：危险征象漏检（越低越好）</p>
+          <p class="mini"><b>危险信号 FNR</b>：危险征象漏检（越低越好）</p>
           <p class="mini"><b>欠分诊率</b>：紧急度低于金标档</p>
           <p class="mini"><b>DiffDx Hit@3</b>：前三鉴别是否打中金标方向</p>
           <p class="mini">另报过分诊、槽位覆盖、延迟作成本侧。</p>
         </div>
         <div class="panel">
           <h3>加深层（已实现）</h3>
-          <p class="mini">红旗 Precision / F1、Critical-flag FNR、阳性子集 FNR</p>
+          <p class="mini">危险信号 Precision / F1、Critical-flag FNR、阳性子集 FNR</p>
           <p class="mini">分诊绝对误差、欠分诊严重度（低了几档）</p>
           <p class="mini">Hit@1、Hit@3 strict（禁止模糊子串）、科室命中</p>
-          <p class="mini">假阳性率；红旗病例 vs 非红旗病例分层 Hit@3 / 欠分诊</p>
+          <p class="mini">假阳性率；危险信号病例 vs 非危险信号病例分层 Hit@3 / 欠分诊</p>
         </div>
       </div>
       <p class="callout">
@@ -498,7 +498,7 @@
           <tbody>
             <tr><td>模型</td><td class="mono">Qwen2.5-7B-Instruct · 本地 OpenAI 兼容接口</td></tr>
             <tr><td>样本</td><td class="mono">N=40 · seed vignettes</td></tr>
-            <tr><td>主指标</td><td>红旗 FNR↓ · 欠分诊↓ · DiffDx Hit@3↑ · 延迟</td></tr>
+            <tr><td>主指标</td><td>危险信号 FNR↓ · 欠分诊↓ · DiffDx Hit@3↑ · 延迟</td></tr>
             <tr><td>验收逻辑</td><td>相对 Direct / 旧流水线是否帕累托改进</td></tr>
             <tr><td>硬件</td><td>RTX 5090 · orap CUDA · 2026-12-14</td></tr>
           </tbody>
@@ -514,7 +514,7 @@
       <p class="sub">同一批 40 例。本系统对 Direct：FNR −20.0 pt，Hit@3 +25.0 pt。</p>
       <div class="grid-2">
         <div class="panel">
-          <h3>红旗 FNR（越低越好）</h3>
+          <h3>危险信号 FNR（越低越好）</h3>
           <div class="bar-row">
             <div class="bar-meta"><span>Direct</span><span>20.0%</span></div>
             <div class="track"><div class="fill warn" data-w="20"></div></div>
@@ -537,7 +537,7 @@
           <div class="bar-row">
             <div class="bar-meta"><span>Arbor Anamnesis</span><span>82.5%</span></div>
             <div class="track"><div class="fill" data-w="82.5"></div></div>
-            <div class="ci">红旗例 Hit@3 亦达 75%</div>
+            <div class="ci">危险信号例 Hit@3 亦达 75%</div>
           </div>
         </div>
         <div class="panel">
@@ -552,7 +552,7 @@
               <div class="v good">+25.0 pt</div>
             </div>
             <div class="stat">
-              <div class="k">Hit@3｜红旗例</div>
+              <div class="k">Hit@3｜危险信号例</div>
               <div class="v good">25% → 75%</div>
             </div>
             <div class="stat">
@@ -611,7 +611,7 @@
 
       <p class="callout">
         <strong>结论：</strong>本系统相对 Direct 与旧流水线均为帕累托改进。
-        安全收益来自红旗闸门；鉴别收益来自解耦后的 LLM DiffDx。
+        安全收益来自危险信号规则；鉴别收益来自解耦后的 LLM DiffDx。
       </p>
       <div class="panel" style="margin-top:1rem">
         <h3>加深层读数（同一次 AA-40 重跑）</h3>
@@ -622,8 +622,8 @@
               <th>Hit@1</th>
               <th>Hit@3 strict</th>
               <th>科室命中</th>
-              <th>Hit@3｜红旗例</th>
-              <th>Hit@3｜非红旗例</th>
+              <th>Hit@3｜危险信号例</th>
+              <th>Hit@3｜非危险信号例</th>
               <th>假阳性</th>
             </tr>
           </thead>
@@ -658,7 +658,7 @@
           </tbody>
         </table>
         <p class="note">
-          红旗例 Hit@3 0.250→0.750；假阳性约 2.5%；FNR→0；欠分诊 0.075。
+          危险信号例 Hit@3 0.250→0.750；假阳性约 2.5%；FNR→0；欠分诊 0.075。
           完整表见 <code>AA_DEEP_METRICS_REPORT.md</code>。
         </p>
       </div>
@@ -667,7 +667,7 @@
     <section id="limits">
       <h2>下一步还能挖什么</h2>
       <p class="prose">
-        当前证据足以支持<strong>默认采用闸门 + 独立 DiffDx</strong>这一设计选择。
+        当前证据足以支持<strong>默认采用危险信号规则 + 独立 DiffDx</strong>这一设计选择。
         后续可优先看：边界欠分诊（仍 7.5%）、分歧例上启用 Deliberation 是否划算、真多轮追问的槽位覆盖。
       </p>
       <p class="note">

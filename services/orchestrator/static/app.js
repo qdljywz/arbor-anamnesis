@@ -34,7 +34,7 @@ form.addEventListener("submit", async (e) => {
   addBubble("assistant", data.assistant_message);
   if (data.decision) {
     const d = data.decision;
-    meta.textContent = `紧急度: ${d.urgency} · 红旗: ${(d.red_flags || []).map(x => x.flag_id).join(", ") || "无"} · 方法: ${d.method}`;
+    meta.textContent = `紧急度: ${d.urgency} · 危险信号: ${(d.red_flags || []).map(x => x.flag_id).join(", ") || "无"} · 方法: ${d.method}`;
   }
 });
 
