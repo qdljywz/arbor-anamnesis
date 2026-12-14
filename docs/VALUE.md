@@ -7,7 +7,7 @@
 - 危险情况没拦住  
 - 或者拦得很紧，但鉴别几乎没有信息量  
 
-Arbor 的贡献，是把这两类失败拆开治理，并证明默认流水线可以同时改善，而不必被迫二选一：
+Arbor Anamnesis 的贡献，是把这两类失败拆开治理，并证明默认流水线可以同时改善，而不必被迫二选一：
 
 | 你真正要的 | 本仓库对应什么 |
 |------------|----------------|
@@ -29,24 +29,26 @@ Arbor 的贡献，是把这两类失败拆开治理，并证明默认流水线�
 
 相对 Direct：
 
-| | Direct | pipeline_v2 |
-|--|-------:|------------:|
+| | Direct | Arbor Anamnesis |
+|--|-------:|----------------:|
 | 红旗 FNR | 0.200 | 0.000 |
 | 欠分诊 | 0.250 | 0.075 |
 | Hit@3 | 0.575 | 0.825 |
 | 红旗例 Hit@3 | 0.250 | 0.750 |
 
-相对 `safety_pipeline`：FNR 同为 0，Hit@3 从 0.25 升到 0.825。假阳性约 2.5%。
+相对纯规则闸门：FNR 同为 0，Hit@3 从 0.25 升到 0.825。假阳性约 2.5%。
 
 读法：闸门解释安全收益；独立 DiffDx 解释鉴别回升。完整表见 [AA_DEEP_METRICS_REPORT.md](../reports/AA_DEEP_METRICS_REPORT.md)，看板见 [在线页面](https://qdljywz.github.io/arbor-anamnesis/)（源文件 [`experiment_dashboard.html`](../reports/experiment_dashboard.html)）。
 
+复现命令与 scorecard 中的默认策略 ID 为 `pipeline_v2`。
+
 ## 仓库里已经能直接用的
 
-- 对照过的默认编排 `pipeline_v2`
+- 对照过的默认编排（闸门 + 独立 DiffDx）
 - `kb/`（红旗、科室、槽位、同义词）
 - AA-Outpatient-Bench 与跑分入口
 - Web 原型
-- Direct / 纯规则 / v2 同场对照
+- Direct / 纯规则 / 本系统同场对照
 
 ## 建议下一步
 
