@@ -7,7 +7,7 @@
 | 决策 | 选择 |
 |------|------|
 | 品类 | 中文门诊预问诊 / 分诊引导 |
-| 默认主系统 | `pipeline_v2`（闸门 + 解耦 DiffDx） |
+| 默认系统 | Arbor Anamnesis = 闸门 + 解耦 DiffDx（策略 ID `pipeline_v2`） |
 | 可选增强 | Arbor Deliberation（硬例加时） |
 | 证据主场 | AA-Outpatient-Bench 同权对照 |
 | 叙事核心 | 安全与鉴别可同时改善（见 `VALUE.md`） |
@@ -16,7 +16,7 @@
 
 ## 证据放首页
 
-1. README 放 Direct vs `pipeline_v2` 主表（FNR / 欠分诊 / Hit@3）。  
+1. README 放 Direct vs Arbor Anamnesis 主表（FNR / 欠分诊 / Hit@3）。  
 2. 第二论据：相对 `safety_pipeline` 的 Hit@3 回升。  
 3. Scorecard 钉 `kb` 指纹、模型、N。
 
