@@ -5,13 +5,14 @@ type: software
 authors:
   - name: "Arbor Anamnesis contributors"
 abstract: >-
-  Ablatable Chinese outpatient pre-consultation pipeline: a safety gate
-  decoupled from LLM differential diagnosis (pipeline_v2), with optional
-  test-time deliberation for hard cases. Same-model evaluations on
-  AA-Outpatient-Bench with Qwen2.5-7B-Instruct show Pareto gains in red-flag
-  FNR, under-triage, and DiffDx Hit@3 versus direct decoding, with ablation
-  attributing safety to the gate and Hit@3 recovery to decoupled DiffDx.
-  Base model: https://huggingface.co/Qwen/Qwen2.5-7B-Instruct
+  Chinese outpatient pre-consultation system (Arbor Anamnesis): a safety gate
+  decoupled from LLM differential diagnosis, with optional test-time
+  deliberation for hard cases. The default strategy ID in code/scorecards is
+  pipeline_v2. Same-model evaluations on AA-Outpatient-Bench with
+  Qwen2.5-7B-Instruct show Pareto gains in red-flag FNR, under-triage, and
+  DiffDx Hit@3 versus direct decoding, with ablation attributing safety to the
+  gate and Hit@3 recovery to decoupled DiffDx. Base model:
+  https://huggingface.co/Qwen/Qwen2.5-7B-Instruct
   (ModelScope: https://www.modelscope.cn/models/Qwen/Qwen2.5-7B-Instruct).
 license: MIT
 repository-code: "https://github.com/qdljywz/arbor-anamnesis"
