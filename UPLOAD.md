@@ -1,6 +1,6 @@
-# 上传开源（按这个做即可）
+# 维护者：上传开源
 
-本说明针对**干净发布目录** `release/arbor-anamnesis/`（已生成并完成首次 commit）。不要上传含 `third_party/` / `.hf-cache/` 的工作副本。
+本说明针对干净发布目录 `release/arbor-anamnesis/`。不要上传含 `third_party/` / `.hf-cache/` 的工作副本。
 
 若需重建：
 

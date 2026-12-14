@@ -1,4 +1,4 @@
-# 测试数据权威性说明
+# 测试数据说明
 
 > 实验设计：[`docs/experiment_design_validity.md`](../docs/experiment_design_validity.md)。  
 > 使用范围：[`docs/PUBLIC_CLAIMS.md`](../docs/PUBLIC_CLAIMS.md)。
@@ -19,7 +19,7 @@
 
 1. 种子审计：`eval/audit_aa_seed.py` → `AA_SEED_AUDIT.md`
 2. 同义词表进入 Hit 匹配归一
-3. DDXPlus validate_2k 冒烟：`DDXPLUS_EXTRAPOLATION.md`（STCC/CMB 本机下载未纳入）
+3. DDXPlus validate_2k 冒烟：`DDXPLUS_EXTRAPOLATION.md`（可选外推，不替代主表）
 
 ## 可继续加强
 

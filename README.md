@@ -34,9 +34,9 @@ Arbor Anamnesis 的做法是把职责拆开：规则管红旗和紧急度下限�
 
 1. **默认主路径** — `pipeline_v2`：闸门 + 独立 DiffDx，已做过同场对照。  
 2. **可拆贡献的对照** — Direct / 纯规则 / v2 同场，分得清安全与鉴别各自来自哪一层。  
-3. **门诊向指标与基准** — FNR、欠分诊、Hit@3、红旗分层；主集是中文预问诊 vignette，不是选择题刷分。  
+3. **门诊向指标与基准** — FNR、欠分诊、Hit@3、红旗分层；主集是中文预问诊 vignette。  
 4. **可改的知识面** — `kb/` 中红旗、科室、槽位带版本，scorecard 记下指纹。  
-5. **可点的闭环** — API、简单患者侧页面与评测入口在同一仓库。
+5. **可跑的原型** — API、简单患者侧页面与评测入口在同一仓库。
 
 Arbor Deliberation（测试时搜索）留给困难样本；当前设定下未稳定超过流水线，因此不默认开启。
 
@@ -92,5 +92,3 @@ python -m eval.run_aa_innov --limit 40 --strategies direct,safety_pipeline,pipel
 ## 许可
 
 [MIT](LICENSE) · [CONTRIBUTING](CONTRIBUTING.md) · [SECURITY](SECURITY.md) · [表述与范围](docs/PUBLIC_CLAIMS.md)
-
-上传开源步骤见 [UPLOAD.md](UPLOAD.md)。

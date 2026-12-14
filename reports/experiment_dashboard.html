@@ -347,7 +347,7 @@
         </div>
         <div class="panel">
           <h3>测试时搜索按需启用</h3>
-          <p class="mini">当前设定下自博弈延迟更高且未稳定更优，故默认保留流水线。</p>
+          <p class="mini">当前设定下测试时搜索延迟更高且未稳定更优，故默认保留流水线。</p>
         </div>
         <div class="panel">
           <h3>红旗规则可调节</h3>
@@ -378,12 +378,12 @@
         </div>
         <div class="panel">
           <h3>成本</h3>
-          <p class="mini">同权冻结模型、控制延迟；不靠堆更大模型或无限加长推理来刷分。</p>
+          <p class="mini">同权冻结模型、控制延迟；先把编排做对，再考虑换更大模型或加长推理。</p>
         </div>
       </div>
       <p class="callout warn">
-        早期只加压安全时，FNR 很好，但 Hit@3 会塌（旧流水线 20%）。
-        只追鉴别时，又可能漏红旗。所以验收不能看单指标。
+        早期只加压安全时，FNR 很好，但 Hit@3 会掉到约 25%（旧流水线）。
+        只追鉴别时，又可能漏红旗。所以验收不能只看单指标。
       </p>
     </section>
 
@@ -413,7 +413,7 @@
 
     <section id="design">
       <h2>设计：闸门与鉴别解耦</h2>
-      <p class="sub">产品名 Arbor Deliberation 的测试时增强；主系统不靠重搜索，而靠正确拆模块。</p>
+      <p class="sub">主系统用流水线拆开闸门与 DiffDx；Arbor Deliberation 只作为可选加时。</p>
       <div class="flow">
         <div class="step"><b>1 · 同权</b><span>本地 Qwen2.5-7B 冻结权重</span></div>
         <div class="step"><b>2 · 安全闸门</b><span>红旗关键词工具强制 urgency / 科室</span></div>
@@ -611,7 +611,7 @@
 
       <p class="callout">
         <strong>结论：</strong>pipeline_v2 相对 Direct 与旧流水线均为帕累托改进。
-        安全收益来自红旗闸门；鉴别收益来自解耦 LLM DiffDx——这是可迁移的设计结论。
+        安全收益来自红旗闸门；鉴别收益来自解耦后的 LLM DiffDx。
       </p>
       <div class="panel" style="margin-top:1rem">
         <h3>加深层读数（同一次 AA-40 重跑）</h3>
@@ -658,7 +658,7 @@
           </tbody>
         </table>
         <p class="note">
-          Phase1 后：红旗例 Hit@3 0.417→0.750；假阳性 0.275→0.025；FNR→0；欠分诊 0.075。
+          红旗例 Hit@3 0.250→0.750；假阳性约 2.5%；FNR→0；欠分诊 0.075。
           完整表见 <code>AA_DEEP_METRICS_REPORT.md</code>。
         </p>
       </div>
@@ -667,8 +667,8 @@
     <section id="limits">
       <h2>下一步还能挖什么</h2>
       <p class="prose">
-        当前证据已足够支撑<strong>默认主系统选 v2</strong>，以及「闸门与 DiffDx 解耦」这一设计结论。
-        下一刀优先：边界欠分诊（v2 仍 7.5%）、分歧例再启用 Deliberation 的 ROI、真多轮 ASK 槽位覆盖。
+        当前证据足以支持<strong>默认主系统选用 v2</strong>，以及把闸门与 DiffDx 拆开这一设计选择。
+        后续可优先看：边界欠分诊（v2 仍 7.5%）、分歧例上启用 Deliberation 是否划算、真多轮追问的槽位覆盖。
       </p>
       <p class="note">
         主证据：AA-40 自动指标。后续想法见 <code>docs/VALUE.md</code>；范围见 <code>docs/PUBLIC_CLAIMS.md</code>。
