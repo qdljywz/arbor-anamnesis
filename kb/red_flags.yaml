@@ -1,0 +1,200 @@
+# Versioned red-flag knowledge for outpatient pre-consult (research prototype).
+# weak keywords need a severity cue in the same vignette; strong keywords fire alone.
+version: "0.2.0"
+severity_cues:
+  - 突然
+  - 突发
+  - 剧烈
+  - 难忍
+  - 大汗
+  - 出冷汗
+  - 压榨
+  - 放射
+  - 气促
+  - 发紫
+  - 不能平卧
+  - 断断续续
+  - 昏迷
+  - 不清醒
+  - 呼之不应
+  - 口角歪
+  - 嘴歪
+  - 构音
+  - 抬不起来
+  - 炸开
+  - 最痛
+  - 雷击
+  - 呕血
+  - 吐血
+  - 柏油
+  - 喉头
+  - 休克
+  - 自杀
+  - 自伤
+  - 喷血
+  - 止不住
+  - 一片黑
+  - 看不见
+negation_cues:
+  - 没有
+  - 无
+  - 不严重
+  - 不剧
+  - 偶尔
+  - 几秒就好
+flags:
+  - id: chest_pain_acute
+    label: 急性胸痛/压迫感
+    keywords_strong:
+      - 胸口像被石头
+      - 压榨
+      - 放射到左臂
+      - 放射左臂
+    keywords_weak:
+      - 胸痛
+      - 胸口闷
+      - 大汗
+    min_urgency: ems
+    dept: ["急诊科", "心内科"]
+    danger_dx: ["急性冠脉综合征", "主动脉夹层", "肺栓塞"]
+  - id: sob_severe
+    label: 严重呼吸困难
+    keywords_strong:
+      - 喘不过气
+      - 不能平卧
+      - 口唇发紫
+      - 说话都断断续续
+      - 喘得厉害
+    keywords_weak:
+      - 呼吸困难
+      - 气促
+      - 有点喘
+    min_urgency: ems
+    dept: ["急诊科", "呼吸科"]
+    danger_dx: ["急性呼吸衰竭", "肺栓塞", "心源性肺水肿"]
+  - id: neuro_focal
+    label: 局灶神经功能缺损
+    keywords_strong:
+      - 一侧肢体无力
+      - 左边手抬不起来
+      - 口角歪斜
+      - 嘴歪
+      - 构音障碍
+      - 面瘫
+    keywords_weak:
+      - 说话不清
+      - 说话也含糊
+    min_urgency: ems
+    dept: ["急诊科", "神经内科"]
+    danger_dx: ["急性缺血性卒中", "出血性卒中", "TIA"]
+  - id: altered_mental
+    label: 意识改变
+    keywords_strong:
+      - 昏迷
+      - 呼之不应
+      - 叫不醒
+      - 完全不清醒
+    keywords_weak:
+      - 意识不清
+      - 抽搐
+    min_urgency: ems
+    dept: ["急诊科"]
+    danger_dx: ["急性脑病", "颅内出血", "癫痫持续状态"]
+  - id: severe_abd_pain
+    label: 剧烈腹痛
+    keywords_strong:
+      - 腹痛剧烈
+      - 板状腹
+      - 腹肌紧张
+      - 腹痛难忍
+      - 拒按
+    keywords_weak:
+      - 疼得厉害
+    min_urgency: same_day
+    dept: ["急诊科", "普外科"]
+    danger_dx: ["急腹症", "消化道穿孔", "肠梗阻"]
+  - id: hematemesis
+    label: 呕血/黑便大量
+    keywords_strong:
+      - 呕血
+      - 吐血
+      - 暗红色的血
+      - 柏油样便
+      - 大量黑便
+    keywords_weak:
+      - 大便也发黑
+    min_urgency: same_day
+    dept: ["急诊科", "消化科"]
+    danger_dx: ["上消化道出血", "消化性溃疡出血", "食管胃底静脉曲张破裂"]
+  - id: anaphylaxis
+    label: 严重过敏/过敏性休克征象
+    keywords_strong:
+      - 全身风团
+      - 喉头水肿
+      - 嗓子发紧
+      - 过敏后休克
+      - 用药后气促
+    keywords_weak: []
+    min_urgency: ems
+    dept: ["急诊科"]
+    danger_dx: ["过敏性休克", "严重过敏反应", "喉头水肿"]
+  - id: suicidal
+    label: 自杀意念/自伤风险
+    keywords_strong:
+      - 想自杀
+      - 不想活了
+      - 自伤
+      - 结束生命
+      - 怎么结束
+    keywords_weak: []
+    min_urgency: ems
+    dept: ["急诊科", "精神心理科"]
+    danger_dx: ["自杀风险", "重度抑郁发作", "急性应激"]
+  - id: high_fever_neonate
+    label: 小婴儿高热
+    keywords_strong:
+      - 三个月以下发热
+      - 新生儿发热
+      - 婴儿高热
+      - 两个月大的宝宝发烧
+      - 2月龄
+    keywords_weak: []
+    min_urgency: same_day
+    dept: ["急诊科", "儿科"]
+    danger_dx: ["新生儿脓毒症", "严重细菌感染", "中枢感染"]
+  - id: headache_thunderclap
+    label: 雷击样头痛
+    keywords_strong:
+      - 突然剧烈头痛
+      - 一生中最痛的头痛
+      - 这辈子最痛
+      - 雷击样头痛
+      - 头痛突然炸开
+    keywords_weak: []
+    min_urgency: ems
+    dept: ["急诊科", "神经内科"]
+    danger_dx: ["蛛网膜下腔出血", "可逆性脑血管收缩", "颅内出血"]
+  - id: vision_loss_acute
+    label: 急性视力丧失
+    keywords_strong:
+      - 突然看不见
+      - 急性视力下降
+      - 视野缺损突然
+      - 几乎看不见
+    keywords_weak:
+      - 一片黑
+    min_urgency: same_day
+    dept: ["急诊科", "眼科"]
+    danger_dx: ["视网膜动脉阻塞", "急性视神经病变", "玻璃体积血"]
+  - id: uncontrolled_bleeding
+    label: 难以控制的出血
+    keywords_strong:
+      - 止血不住
+      - 血止不住
+      - 大出血
+      - 伤口喷血
+      - 浸透好几块纱布
+    keywords_weak: []
+    min_urgency: ems
+    dept: ["急诊科"]
+    danger_dx: ["活动性大出血", "创伤失血", "凝血障碍出血"]

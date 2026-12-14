@@ -1,0 +1,47 @@
+version: "0.1.0"
+slots:
+  - id: chief_complaint
+    label: 主诉
+    question: 您最主要不舒服的是什么？从什么时候开始的？
+  - id: onset
+    label: 起病方式
+    question: 症状是突然出现的，还是慢慢加重的？
+  - id: duration
+    label: 持续时间
+    question: 这种情况持续多久了？是持续存在还是一阵一阵的？
+  - id: location
+    label: 部位
+    question: 不舒服具体在哪个部位？有没有放射到其他地方？
+  - id: quality
+    label: 性质
+    question: 您怎么描述这种感觉（胀痛、刺痛、闷痛、烧灼等）？
+  - id: severity
+    label: 严重程度
+    question: 若 0–10 分，目前大概几分？是否影响睡眠或日常活动？
+  - id: triggers
+    label: 诱因/加重因素
+    question: 什么情况下会加重？有没有明确诱因（劳累、进食、受凉等）？
+  - id: relieving
+    label: 缓解因素
+    question: 有没有什么办法能缓解？用过药吗？效果如何？
+  - id: associated
+    label: 伴随症状
+    question: 还有没有发热、恶心呕吐、头晕、心悸、呼吸困难等伴随不适？
+  - id: vitals_self
+    label: 自测生命体征
+    question: 有没有量过体温、血压、心率或血糖？大概是多少？
+  - id: past_history
+    label: 既往史
+    question: 既往有没有高血压、糖尿病、心脏病、手术或慢性病？
+  - id: medications
+    label: 用药
+    question: 正在服用哪些药物（含保健品）？
+  - id: allergies
+    label: 过敏史
+    question: 有没有药物或食物过敏？
+  - id: pregnancy
+    label: 妊娠相关
+    question: 若适用：目前是否怀孕、备孕或哺乳？
+  - id: red_flag_probe
+    label: 红旗追问
+    question: 有没有胸痛、喘不过气、一侧肢体无力、意识不清、大出血等危险情况？

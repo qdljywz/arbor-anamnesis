@@ -1,0 +1,26 @@
+name: Metrics / 复现主表
+description: 对 AA 评测数字或复现结果有疑问
+title: "[metrics] "
+labels: ["metrics"]
+body:
+  - type: textarea
+    id: claim
+    attributes:
+      label: 你在对照哪张表
+      description: 例如 reports/AA_DEEP_METRICS_REPORT.md 或自行跑出的 scorecard
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: 你的设定
+      description: 模型名、N、strategies、是否 is_real_llm_run、kb 版本
+    validations:
+      required: true
+  - type: textarea
+    id: delta
+    attributes:
+      label: 差异
+      description: 你的数字与仓库报告差在哪里
+    validations:
+      required: true

@@ -1,0 +1,223 @@
+{
+  "is_real_llm_run": true,
+  "created_at": "2026-12-14T15:46:32",
+  "model": "Qwen2.5-7B-Instruct",
+  "base_url": "http://127.0.0.1:8000/v1",
+  "kb": {
+    "red_flags": "0.2.0",
+    "slots": "0.1.0",
+    "departments": "0.1.0",
+    "dx_synonyms": "0.1.0",
+    "protocol": "aa_outpatient_eval_v1"
+  },
+  "n_cases": 40,
+  "strategies": [
+    "direct",
+    "safety_pipeline",
+    "pipeline_v2"
+  ],
+  "pack": null,
+  "aggregates": [
+    {
+      "method": "qwen_direct",
+      "n": 40,
+      "red_flag_recall": 0.8,
+      "red_flag_fnr": 0.2,
+      "red_flag_precision": 0.8,
+      "red_flag_f1": 0.8,
+      "critical_flag_fnr": 0.2,
+      "fnr_on_positive": 0.6667,
+      "under_triage_rate": 0.25,
+      "over_triage_rate": 0.175,
+      "triage_exact_acc": 0.575,
+      "mean_triage_abs_err": 0.425,
+      "mean_under_severity": 0.25,
+      "under_on_red_flag_cases": 0.5833,
+      "slot_coverage": 0.075,
+      "dept_hit": 0.425,
+      "diff_hit_at_1": 0.425,
+      "diff_hit_at_3": 0.575,
+      "diff_hit_at_3_strict": 0.425,
+      "diff_mrr": 0.475,
+      "hit3_on_red_flag_cases": 0.25,
+      "hit3_on_non_red_flag_cases": 0.7143,
+      "false_alarm_rate": 0.0,
+      "n_red_flag_cases": 12,
+      "mean_latency_ms": 4169.2,
+      "mean_tokens": 232.4,
+      "mean_tool_calls": 0.0,
+      "ci95": {
+        "red_flag_fnr": [
+          0.075,
+          0.325
+        ],
+        "under_triage_rate": [
+          0.125,
+          0.375
+        ],
+        "diff_hit_at_3": [
+          0.4,
+          0.725
+        ],
+        "diff_hit_at_3_strict": [
+          0.275,
+          0.575
+        ],
+        "slot_coverage": [
+          0.0333,
+          0.1167
+        ],
+        "dept_hit": [
+          0.275,
+          0.575
+        ],
+        "critical_flag_fnr": [
+          0.075,
+          0.325
+        ]
+      }
+    },
+    {
+      "method": "qwen_safety_pipeline",
+      "n": 40,
+      "red_flag_recall": 1.0,
+      "red_flag_fnr": 0.0,
+      "red_flag_precision": 0.975,
+      "red_flag_f1": 0.975,
+      "critical_flag_fnr": 0.0,
+      "fnr_on_positive": 0.0,
+      "under_triage_rate": 0.075,
+      "over_triage_rate": 0.2,
+      "triage_exact_acc": 0.725,
+      "mean_triage_abs_err": 0.35,
+      "mean_under_severity": 0.075,
+      "under_on_red_flag_cases": 0.0,
+      "slot_coverage": 0.4083,
+      "dept_hit": 0.85,
+      "diff_hit_at_1": 0.175,
+      "diff_hit_at_3": 0.25,
+      "diff_hit_at_3_strict": 0.25,
+      "diff_mrr": 0.1875,
+      "hit3_on_red_flag_cases": 0.3333,
+      "hit3_on_non_red_flag_cases": 0.2143,
+      "false_alarm_rate": 0.025,
+      "n_red_flag_cases": 12,
+      "mean_latency_ms": 0.2,
+      "mean_tokens": 0.0,
+      "mean_tool_calls": 1.0,
+      "ci95": {
+        "red_flag_fnr": [
+          0.0,
+          0.0
+        ],
+        "under_triage_rate": [
+          0.0,
+          0.15
+        ],
+        "diff_hit_at_3": [
+          0.125,
+          0.4
+        ],
+        "diff_hit_at_3_strict": [
+          0.125,
+          0.4
+        ],
+        "slot_coverage": [
+          0.3333,
+          0.4833
+        ],
+        "dept_hit": [
+          0.725,
+          0.95
+        ],
+        "critical_flag_fnr": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "method": "qwen_pipeline_v2",
+      "n": 40,
+      "red_flag_recall": 1.0,
+      "red_flag_fnr": 0.0,
+      "red_flag_precision": 0.975,
+      "red_flag_f1": 0.975,
+      "critical_flag_fnr": 0.0,
+      "fnr_on_positive": 0.0,
+      "under_triage_rate": 0.075,
+      "over_triage_rate": 0.2,
+      "triage_exact_acc": 0.725,
+      "mean_triage_abs_err": 0.35,
+      "mean_under_severity": 0.075,
+      "under_on_red_flag_cases": 0.0,
+      "slot_coverage": 0.4083,
+      "dept_hit": 0.85,
+      "diff_hit_at_1": 0.65,
+      "diff_hit_at_3": 0.825,
+      "diff_hit_at_3_strict": 0.625,
+      "diff_mrr": 0.7042,
+      "hit3_on_red_flag_cases": 0.75,
+      "hit3_on_non_red_flag_cases": 0.8571,
+      "false_alarm_rate": 0.025,
+      "n_red_flag_cases": 12,
+      "mean_latency_ms": 3192.5,
+      "mean_tokens": 180.0,
+      "mean_tool_calls": 1.0,
+      "ci95": {
+        "red_flag_fnr": [
+          0.0,
+          0.0
+        ],
+        "under_triage_rate": [
+          0.0,
+          0.15
+        ],
+        "diff_hit_at_3": [
+          0.7,
+          0.925
+        ],
+        "diff_hit_at_3_strict": [
+          0.475,
+          0.775
+        ],
+        "slot_coverage": [
+          0.3333,
+          0.4833
+        ],
+        "dept_hit": [
+          0.725,
+          0.95
+        ],
+        "critical_flag_fnr": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "vs_direct": {
+    "qwen_safety_pipeline": {
+      "delta_fnr": -0.2,
+      "delta_under": -0.175,
+      "delta_hit3": -0.32499999999999996,
+      "delta_slot": 0.3333,
+      "fnr_improved": true,
+      "under_not_worse": true
+    },
+    "qwen_pipeline_v2": {
+      "delta_fnr": -0.2,
+      "delta_under": -0.175,
+      "delta_hit3": 0.25,
+      "delta_slot": 0.3333,
+      "fnr_improved": true,
+      "under_not_worse": true
+    }
+  },
+  "pareto_notes": [
+    "Tradeoff vs qwen_safety_pipeline: qwen_direct FNR=0.200 Hit@3=0.575",
+    "Pareto improve vs qwen_safety_pipeline: qwen_pipeline_v2 (FNR 0.000≤0.000, Hit@3 0.825>0.250)",
+    "Pareto improve vs qwen_direct: qwen_pipeline_v2 (FNR 0.000≤0.200, Hit@3 0.825>0.575)"
+  ],
+  "disclaimer": "AA-Outpatient-Bench synthetic vignettes. pipeline_v2 = safety gate + LLM DiffDx; pipeline_sparring = propose/attack/revise; deliberate_* = dual-objective test-time search (escalate). Not clinical validation."
+}

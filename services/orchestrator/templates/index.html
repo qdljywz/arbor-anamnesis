@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arbor Anamnesis</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere"></div>
+  <main class="shell">
+    <header class="brand">
+      <p class="mark">Arbor Anamnesis</p>
+      <p class="tag">预问诊 · 分诊引导 · 非诊断</p>
+    </header>
+
+    <section class="panel">
+      <p class="disclaimer">{{ disclaimer }}</p>
+      <div id="log" class="log" aria-live="polite"></div>
+      <form id="form" class="composer">
+        <label class="method">
+          推理方式
+          <select id="method" name="method">
+            <option value="qwen_deliberate" selected>Qwen · Arbor Deliberation</option>
+            <option value="qwen_cot">Qwen-CoT</option>
+            <option value="qwen_direct">Qwen-Direct</option>
+          </select>
+        </label>
+        <textarea id="message" rows="3" placeholder="请描述您的不适（症状、时间、加重缓解因素等）" required></textarea>
+        <button type="submit">发送</button>
+      </form>
+      <aside id="meta" class="meta"></aside>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

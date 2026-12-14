@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arbor Anamnesis · 设计与实验说明</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #14201a;
+      --muted: #5a6b61;
+      --leaf: #2a6b4e;
+      --leaf-deep: #163d2c;
+      --accent: #c45c26;
+      --good: #1f7a4c;
+      --warn: #a65d1a;
+      --bad: #9b2c2c;
+      --line: rgba(22, 61, 44, 0.12);
+      --panel: rgba(255, 252, 247, 0.72);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "IBM Plex Sans", sans-serif;
+      background: #d5e3d9;
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+    .sky {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(900px 520px at 12% -8%, rgba(42, 107, 78, 0.28), transparent 60%),
+        radial-gradient(700px 420px at 88% 8%, rgba(196, 92, 38, 0.14), transparent 55%),
+        linear-gradient(165deg, #eaf3ec 0%, #d7e6db 42%, #c9d8cd 100%);
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    @keyframes drift {
+      from { filter: hue-rotate(0deg); }
+      to { filter: hue-rotate(8deg); }
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes grow {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .wrap {
+      width: min(1080px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2rem 0 4rem;
+    }
+    .hero {
+      min-height: min(72vh, 560px);
+      display: grid;
+      align-content: end;
+      gap: 0.85rem;
+      padding: 1.5rem 0 2.2rem;
+      border-bottom: 1px solid var(--line);
+      animation: rise 0.85s ease-out both;
+    }
+    .mark {
+      margin: 0;
+      font-family: "Fraunces", serif;
+      font-size: clamp(2.6rem, 6.5vw, 4.3rem);
+      letter-spacing: -0.03em;
+      line-height: 0.95;
+      color: var(--leaf-deep);
+    }
+    .lede {
+      margin: 0;
+      max-width: 38rem;
+      font-size: 1.08rem;
+      color: var(--muted);
+    }
+    .delta-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      font-family: "IBM Plex Mono", monospace;
+      color: var(--good);
+      font-size: 0.92rem;
+    }
+    .delta-pill strong {
+      font-size: 1.45rem;
+      font-weight: 600;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.35rem; }
+    .cta {
+      border: 0;
+      border-radius: 999px;
+      padding: 0.6rem 1.05rem;
+      font: inherit;
+      font-weight: 500;
+      text-decoration: none;
+      color: #fff;
+      background: var(--leaf-deep);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .cta.ghost {
+      background: transparent;
+      color: var(--leaf-deep);
+      border: 1px solid color-mix(in srgb, var(--leaf-deep) 35%, transparent);
+    }
+    .cta:hover { transform: translateY(-1px); filter: brightness(1.05); }
+
+    section {
+      padding: 2.5rem 0 0.4rem;
+      animation: rise 0.75s ease-out both;
+    }
+    h2 {
+      margin: 0 0 0.4rem;
+      font-family: "Fraunces", serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--leaf-deep);
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 0 0 1.15rem;
+      max-width: 42rem;
+      color: var(--muted);
+    }
+    .prose {
+      margin: 0 0 1rem;
+      max-width: 44rem;
+      color: var(--ink);
+    }
+    .prose strong { color: var(--leaf-deep); }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.15rem 1.2rem 1.25rem;
+      backdrop-filter: blur(8px);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+    @media (max-width: 820px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    h3 {
+      margin: 0 0 0.75rem;
+      font-size: 0.86rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .bar-row { margin-bottom: 0.9rem; }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.92rem;
+      margin-bottom: 0.28rem;
+    }
+    .track {
+      height: 11px;
+      border-radius: 999px;
+      background: rgba(22, 61, 44, 0.08);
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      width: 0;
+      transform-origin: left center;
+      border-radius: inherit;
+      background: var(--leaf);
+      animation: grow 0.9s ease-out forwards;
+    }
+    .fill.warn { background: var(--warn); }
+    .fill.muted { background: #7a8f82; }
+    .fill.accent { background: var(--accent); }
+    .ci {
+      margin-top: 0.2rem;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .stat-stack { display: grid; gap: 0.55rem; }
+    .stat {
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .stat:last-child { border-bottom: 0; }
+    .stat .k { font-size: 0.82rem; color: var(--muted); }
+    .stat .v {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+    .stat .v.good { color: var(--good); }
+    .stat .v.warn { color: var(--warn); }
+
+    table.aa {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    table.aa th, table.aa td {
+      padding: 0.55rem 0.35rem;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    table.aa th {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    table.aa td.mono { font-family: "IBM Plex Mono", monospace; }
+    .tag {
+      display: inline-block;
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 500;
+    }
+    .tag.up { background: rgba(31, 122, 76, 0.12); color: var(--good); }
+    .tag.flat { background: rgba(90, 107, 97, 0.12); color: var(--muted); }
+    .tag.down { background: rgba(155, 44, 44, 0.1); color: var(--bad); }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.55rem;
+    }
+    @media (max-width: 820px) {
+      .flow { grid-template-columns: 1fr 1fr; }
+    }
+    .step {
+      padding: 0.85rem 0.75rem;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 252, 247, 0.55);
+      min-height: 5rem;
+    }
+    .step b {
+      display: block;
+      font-family: "Fraunces", serif;
+      margin-bottom: 0.25rem;
+      color: var(--leaf-deep);
+    }
+    .step span { font-size: 0.86rem; color: var(--muted); line-height: 1.35; }
+
+    .callout {
+      margin: 1rem 0 0;
+      padding: 0.95rem 1rem;
+      border-left: 3px solid var(--leaf);
+      background: rgba(42, 107, 78, 0.07);
+      line-height: 1.55;
+    }
+    .callout.warn {
+      border-left-color: var(--accent);
+      background: rgba(196, 92, 38, 0.07);
+    }
+    .note {
+      margin-top: 0.85rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .mini {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .axis-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.2rem;
+      margin: 0.6rem 0 0.2rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .axis-legend i {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 0.35rem;
+      vertical-align: middle;
+    }
+    canvas.spark {
+      width: 100%;
+      height: 210px;
+      display: block;
+      margin-top: 0.5rem;
+    }
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="hero">
+      <p class="mark">Arbor Anamnesis</p>
+      <p class="lede">
+        预问诊里，安全和有用经常互相挤压。把红旗交给规则、鉴别交给模型之后，
+        同一台 Qwen2.5-7B 上漏检与欠分诊下降，Hit@3 上升。本页是设计与数据。
+      </p>
+      <p class="delta-pill">
+        <strong>主系统 pipeline_v2</strong>
+        <span>FNR 0% · Hit@3 82.5% · Hit@3｜RF 75% · FA 2.5% · N=40</span>
+      </p>
+      <div class="cta-row">
+        <a class="cta" href="#features">优势与特点</a>
+        <a class="cta ghost" href="#pareto">帕累托</a>
+        <a class="cta ghost" href="#results">结果</a>
+        <a class="cta ghost" href="#metrics">指标体系</a>
+      </div>
+    </header>
+
+    <section id="features">
+      <h2>设计要点</h2>
+      <p class="sub">规则负责红旗，模型负责鉴别；默认采用流水线；评测指标按门诊预问诊设定。</p>
+      <div class="grid-3">
+        <div class="panel">
+          <h3>多指标一并验收</h3>
+          <p class="mini">同时观察漏检、欠分诊与 Hit@3。v2 相对 Direct，三项均有改善。</p>
+        </div>
+        <div class="panel">
+          <h3>分层对照看清贡献</h3>
+          <p class="mini">仅规则时 Hit@3 约 25%；接入独立 DiffDx 后约 82.5%，FNR 仍为 0。</p>
+        </div>
+        <div class="panel">
+          <h3>测试时搜索按需启用</h3>
+          <p class="mini">当前设定下自博弈延迟更高且未稳定更优，故默认保留流水线。</p>
+        </div>
+        <div class="panel">
+          <h3>红旗规则可调节</h3>
+          <p class="mini">强弱关键词与严重度线索并用；FNR 为 0 时假阳性约 2.5%，红旗例 Hit@3 约 75%。</p>
+        </div>
+        <div class="panel">
+          <h3>评测与任务一致</h3>
+          <p class="mini">AA-Outpatient-Bench 覆盖紧急度、红旗、鉴别与科室，不以选择题成绩替代。</p>
+        </div>
+        <div class="panel">
+          <h3>知识面可版本对照</h3>
+          <p class="mini">红旗与科室等写入 YAML；scorecard 记录版本，便于比较修改前后结果。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem">
+      <h2>要解决什么问题</h2>
+      <p class="sub">患者开口后尽快抓住危险信号，同时给出医生用得上的鉴别方向——安全与鉴别一起做对。</p>
+      <div class="grid-3">
+        <div class="panel">
+          <h3>安全</h3>
+          <p class="mini">红旗漏检 (FNR) 与欠分诊要低：漏了胸痛、卒中等信号，后面都错。</p>
+        </div>
+        <div class="panel">
+          <h3>鉴别</h3>
+          <p class="mini">DiffDx Hit@3：前三个鉴别里是否打中金标方向，决定信息是否对医生有用。</p>
+        </div>
+        <div class="panel">
+          <h3>成本</h3>
+          <p class="mini">同权冻结模型、控制延迟；不靠堆更大模型或无限加长推理来刷分。</p>
+        </div>
+      </div>
+      <p class="callout warn">
+        早期只加压安全时，FNR 很好，但 Hit@3 会塌（旧流水线 20%）。
+        只追鉴别时，又可能漏红旗。所以验收不能看单指标。
+      </p>
+    </section>
+
+    <section id="pareto">
+      <h2>帕累托是什么（用本实验的话讲）</h2>
+      <p class="prose">
+        <strong>帕累托改进</strong>：在多目标里，至少一项变好，同时没有任何一项变差。
+        本项目盯两个轴——横轴偏安全（FNR，越低越好），纵轴偏鉴别（Hit@3，越高越好）。
+      </p>
+      <p class="prose">
+        若方案 A 比方案 B：FNR 更低或持平，且 Hit@3 更高，就说 A 对 B 是<strong>帕累托改进</strong>。
+        若一个更好、一个更差，那只是<strong>权衡（tradeoff）</strong>，不能说全面更好。
+      </p>
+      <div class="panel">
+        <h3>安全 × 鉴别 平面（示意）</h3>
+        <p class="axis-legend">
+          <span><i style="background:#a65d1a"></i>Direct</span>
+          <span><i style="background:#7a8f82"></i>旧流水线</span>
+          <span><i style="background:#2a6b4e"></i>pipeline_v2</span>
+          <span><i style="background:#c45c26"></i>sparring（已降级）</span>
+        </p>
+        <canvas class="spark" id="paretoChart" width="920" height="220" aria-label="帕累托散点"></canvas>
+        <p class="note">
+          理想区在左上：低 FNR + 高 Hit@3。v2 相对 Direct 与旧流水线都进入更好象限；
+          sparring 也在安全侧，但鉴别与延迟都不如 v2。
+        </p>
+      </div>
+    </section>
+
+    <section id="design">
+      <h2>设计：闸门与鉴别解耦</h2>
+      <p class="sub">产品名 Arbor Deliberation 的测试时增强；主系统不靠重搜索，而靠正确拆模块。</p>
+      <div class="flow">
+        <div class="step"><b>1 · 同权</b><span>本地 Qwen2.5-7B 冻结权重</span></div>
+        <div class="step"><b>2 · 安全闸门</b><span>红旗关键词工具强制 urgency / 科室</span></div>
+        <div class="step"><b>3 · LLM DiffDx</b><span>独立一轮生成 top-3 鉴别</span></div>
+        <div class="step"><b>4 · 组装输出</b><span>患者话术 + 免责声明</span></div>
+        <div class="step"><b>5 · 可选慢路径</b><span>仅硬例抽检，不默认全量</span></div>
+      </div>
+      <p class="callout">
+        <strong>关键设计选择：</strong>安全用规则工具硬约束，鉴别用 LLM 单独生成。
+        避免「为了安全把鉴别列表冲掉」，也避免「为了刷 Hit@3 放松分诊」。
+      </p>
+      <div class="grid-2" style="margin-top:1rem">
+        <div class="panel">
+          <h3>对照条件含义</h3>
+          <p class="mini"><b>Direct</b>：一次结构化 JSON，无安全工具。</p>
+          <p class="mini"><b>旧安全流水线</b>：红旗+固定追问+启发式收束，无独立 LLM 鉴别。</p>
+          <p class="mini"><b>pipeline_v2</b>：闸门 + 独立 LLM DiffDx（当前主系统）。</p>
+          <p class="mini"><b>sparring</b>：生成→攻击→修订自博弈；实验后降级。</p>
+        </div>
+        <div class="panel">
+          <h3>为什么砍掉默认 sparring</h3>
+          <p class="mini">同安全水平下 Hit@3 0.625 &lt; v2 的 0.700，平均延迟约 18.6s vs 3.2s。</p>
+          <p class="mini">大胆尝试有记录价值；作为默认主路径不成立。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="metrics">
+      <h2>评了哪些指标 · 深到哪一层</h2>
+      <p class="sub">用安全非对称、可自动打分的代理指标验收：公式固定、同权可复现，专门服务预问诊编排对照。</p>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>核心验收</h3>
+          <p class="mini"><b>红旗 FNR</b>：危险征象漏检（越低越好）</p>
+          <p class="mini"><b>欠分诊率</b>：紧急度低于金标档</p>
+          <p class="mini"><b>DiffDx Hit@3</b>：前三鉴别是否打中金标方向</p>
+          <p class="mini">另报过分诊、槽位覆盖、延迟作成本侧。</p>
+        </div>
+        <div class="panel">
+          <h3>加深层（已实现）</h3>
+          <p class="mini">红旗 Precision / F1、Critical-flag FNR、阳性子集 FNR</p>
+          <p class="mini">分诊绝对误差、欠分诊严重度（低了几档）</p>
+          <p class="mini">Hit@1、Hit@3 strict（禁止模糊子串）、科室命中</p>
+          <p class="mini">假阳性率；红旗病例 vs 非红旗病例分层 Hit@3 / 欠分诊</p>
+        </div>
+      </div>
+      <p class="callout">
+        这些是<strong>可复现的自动代理指标</strong>，专门用来验收预问诊编排：
+        漏检、欠分诊、鉴别命中、假阳性分层一次看清。协议见 <code>docs/evaluation_protocol.md</code>。
+      </p>
+    </section>
+
+    <section id="data">
+      <h2>测试数据权威性</h2>
+      <p class="prose">
+        主集 <strong>AA-Outpatient-Bench</strong>：合成 vignette + 约定金标，
+        <strong>可复现、可自动打分</strong>，适合同权策略对照与消融。范围见 <code>docs/PUBLIC_CLAIMS.md</code>。
+      </p>
+      <div class="grid-3">
+        <div class="panel">
+          <h3>现在能支撑</h3>
+          <p class="mini">同权策略对照、消融、工程回归、帕累托叙事、主系统选型。</p>
+        </div>
+        <div class="panel">
+          <h3>加分后更强</h3>
+          <p class="mini">医生抽检一致率、多模型卡、真实脱敏对话迁移。</p>
+        </div>
+        <div class="panel">
+          <h3>抬权威性路径</h3>
+          <p class="mini">医生双标 + kappa；公开分诊外推集；院内前瞻；见 <code>docs/VALUE.md</code>。</p>
+        </div>
+      </div>
+      <p class="note">
+        细节：<code>reports/DATA_AUTHORITY.md</code> · <code>docs/experiment_design_validity.md</code>。
+        主结论锚定门诊预问诊代理指标，不拿选择题刷榜代替。
+      </p>
+    </section>
+
+    <section id="experiment">
+      <h2>实验怎么做</h2>
+      <p class="sub">基准 AA-Outpatient-Bench · 合成 vignette · 自动打分 · 同权可复现对照。</p>
+      <div class="panel">
+        <table class="aa">
+          <thead>
+            <tr>
+              <th>项</th>
+              <th>设定</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>模型</td><td class="mono">Qwen2.5-7B-Instruct · 本地 OpenAI 兼容接口</td></tr>
+            <tr><td>样本</td><td class="mono">N=40 · seed vignettes</td></tr>
+            <tr><td>主指标</td><td>红旗 FNR↓ · 欠分诊↓ · DiffDx Hit@3↑ · 延迟</td></tr>
+            <tr><td>验收逻辑</td><td>相对 Direct / 旧流水线是否帕累托改进</td></tr>
+            <tr><td>硬件</td><td>RTX 5090 · orap CUDA · 2026-12-14</td></tr>
+          </tbody>
+        </table>
+        <p class="note">
+          本轮设定：ASK 不写入新患者信息；单轮 vignette。产物：<code>scorecard_aa_innov.json</code>、<code>AA_INNOV_REPORT.md</code>。
+        </p>
+      </div>
+    </section>
+
+    <section id="results">
+      <h2>结果：主系统与对照</h2>
+      <p class="sub">同一批 40 例。v2 对 Direct：FNR −20.0 pt，Hit@3 +25.0 pt。</p>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>红旗 FNR（越低越好）</h3>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Direct</span><span>20.0%</span></div>
+            <div class="track"><div class="fill warn" data-w="20"></div></div>
+            <div class="ci">95% CI [7.5%, 32.5%]</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>pipeline_v2 / 旧流水线</span><span>0.0%</span></div>
+            <div class="track"><div class="fill" data-w="0.5"></div></div>
+            <div class="ci">本轮 FNR 归零 · 假阳性同步压到 2.5%</div>
+          </div>
+          <h3 style="margin-top:1.1rem">Hit@3（越高越好）</h3>
+          <div class="bar-row">
+            <div class="bar-meta"><span>旧流水线</span><span>25%</span></div>
+            <div class="track"><div class="fill muted" data-w="25"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Direct</span><span>57.5%</span></div>
+            <div class="track"><div class="fill warn" data-w="57.5"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>pipeline_v2</span><span>82.5%</span></div>
+            <div class="track"><div class="fill" data-w="82.5"></div></div>
+            <div class="ci">红旗例 Hit@3 亦达 75%</div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>一句话数字</h3>
+          <div class="stat-stack">
+            <div class="stat">
+              <div class="k">Δ FNR（v2 − Direct）</div>
+              <div class="v good">−20.0 pt</div>
+            </div>
+            <div class="stat">
+              <div class="k">Δ Hit@3（v2 − Direct）</div>
+              <div class="v good">+25.0 pt</div>
+            </div>
+            <div class="stat">
+              <div class="k">Hit@3｜红旗例</div>
+              <div class="v good">25% → 75%</div>
+            </div>
+            <div class="stat">
+              <div class="k">假阳性 / 欠分诊</div>
+              <div class="v good">2.5% / 7.5%</div>
+            </div>
+            <div class="stat">
+              <div class="k">v2 平均延迟</div>
+              <div class="v">3.2 s</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:1rem">
+        <table class="aa">
+          <thead>
+            <tr>
+              <th>条件</th>
+              <th>FNR↓</th>
+              <th>欠分诊↓</th>
+              <th>Hit@3↑</th>
+              <th>延迟</th>
+              <th>角色</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Direct</td>
+              <td class="mono">0.200</td>
+              <td class="mono">0.250</td>
+              <td class="mono">0.575</td>
+              <td class="mono">4.2s</td>
+              <td><span class="tag flat">基线</span></td>
+            </tr>
+            <tr>
+              <td>旧安全流水线</td>
+              <td class="mono">0.000</td>
+              <td class="mono">0.075</td>
+              <td class="mono">0.250</td>
+              <td class="mono">~0</td>
+              <td><span class="tag down">仅消融对照</span></td>
+            </tr>
+            <tr>
+              <td>pipeline_v2</td>
+              <td class="mono">0.000</td>
+              <td class="mono">0.075</td>
+              <td class="mono">0.825</td>
+              <td class="mono">3.2s</td>
+              <td><span class="tag up">主系统</span></td>
+            </tr>
+            </tbody>
+        </table>
+        <canvas class="spark" id="ablationChart" width="960" height="170" aria-label="指标柱状对照"></canvas>
+      </div>
+
+      <p class="callout">
+        <strong>结论：</strong>pipeline_v2 相对 Direct 与旧流水线均为帕累托改进。
+        安全收益来自红旗闸门；鉴别收益来自解耦 LLM DiffDx——这是可迁移的设计结论。
+      </p>
+      <div class="panel" style="margin-top:1rem">
+        <h3>加深层读数（同一次 AA-40 重跑）</h3>
+        <table class="aa">
+          <thead>
+            <tr>
+              <th>方法</th>
+              <th>Hit@1</th>
+              <th>Hit@3 strict</th>
+              <th>科室命中</th>
+              <th>Hit@3｜红旗例</th>
+              <th>Hit@3｜非红旗例</th>
+              <th>假阳性</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Direct</td>
+              <td class="mono">0.425</td>
+              <td class="mono">0.425</td>
+              <td class="mono">0.425</td>
+              <td class="mono">0.250</td>
+              <td class="mono">0.714</td>
+              <td class="mono">0.000</td>
+            </tr>
+            <tr>
+              <td>旧流水线</td>
+              <td class="mono">0.175</td>
+              <td class="mono">0.250</td>
+              <td class="mono">0.850</td>
+              <td class="mono">0.333</td>
+              <td class="mono">0.214</td>
+              <td class="mono">0.025</td>
+            </tr>
+            <tr>
+              <td>pipeline_v2</td>
+              <td class="mono">0.650</td>
+              <td class="mono">0.625</td>
+              <td class="mono">0.850</td>
+              <td class="mono">0.750</td>
+              <td class="mono">0.857</td>
+              <td class="mono">0.025</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">
+          Phase1 后：红旗例 Hit@3 0.417→0.750；假阳性 0.275→0.025；FNR→0；欠分诊 0.075。
+          完整表见 <code>AA_DEEP_METRICS_REPORT.md</code>。
+        </p>
+      </div>
+    </section>
+
+    <section id="limits">
+      <h2>下一步还能挖什么</h2>
+      <p class="prose">
+        当前证据已足够支撑<strong>默认主系统选 v2</strong>，以及「闸门与 DiffDx 解耦」这一设计结论。
+        下一刀优先：边界欠分诊（v2 仍 7.5%）、分歧例再启用 Deliberation 的 ROI、真多轮 ASK 槽位覆盖。
+      </p>
+      <p class="note">
+        主证据：AA-40 自动指标。后续想法见 <code>docs/VALUE.md</code>；范围见 <code>docs/PUBLIC_CLAIMS.md</code>。
+      </p>
+    </section>
+
+    <footer>
+      Arbor Anamnesis · 设计与实验说明 · Qwen2.5-7B · AA-40
+    </footer>
+  </div>
+
+  <script>
+    const POINTS = [
+      { name: "Direct", fnr: 0.200, hit: 0.575, color: "#a65d1a" },
+      { name: "Legacy", fnr: 0.000, hit: 0.250, color: "#7a8f82" },
+      { name: "v2", fnr: 0.000, hit: 0.825, color: "#2a6b4e" },
+    ];
+    const ABLATION = [
+      { name: "Direct", fnr: 0.200, under: 0.250, hit: 0.575 },
+      { name: "Legacy", fnr: 0.000, under: 0.075, hit: 0.250 },
+      { name: "v2", fnr: 0.000, under: 0.075, hit: 0.825 },
+    ];
+
+    requestAnimationFrame(() => {
+      document.querySelectorAll(".fill").forEach((el) => {
+        el.style.width = el.dataset.w + "%";
+      });
+    });
+
+    (function drawPareto() {
+      const c = document.getElementById("paretoChart");
+      const ctx = c.getContext("2d");
+      const W = c.width, H = c.height;
+      const padL = 52, padR = 24, padT = 18, padB = 40;
+      ctx.clearRect(0, 0, W, H);
+
+      const xOf = (fnr) => padL + (1 - fnr / 0.35) * (W - padL - padR);
+      const yOf = (hit) => padT + (1 - hit / 0.85) * (H - padT - padB);
+
+      ctx.strokeStyle = "rgba(22,61,44,0.12)";
+      ctx.fillStyle = "#5a6b61";
+      ctx.font = "11px IBM Plex Mono, monospace";
+      [0, 0.1, 0.2, 0.3].forEach((t) => {
+        const x = xOf(t);
+        ctx.beginPath();
+        ctx.moveTo(x, padT);
+        ctx.lineTo(x, H - padB);
+        ctx.stroke();
+        ctx.fillText((t * 100).toFixed(0) + "% FNR", x - 18, H - 14);
+      });
+      [0.2, 0.4, 0.6, 0.8].forEach((t) => {
+        const y = yOf(t);
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(W - padR, y);
+        ctx.stroke();
+        ctx.fillText((t * 100).toFixed(0) + "%", 8, y + 3);
+      });
+      ctx.fillStyle = "#5a6b61";
+      ctx.font = "12px IBM Plex Sans, sans-serif";
+      ctx.fillText("Hit@3 →", 8, 14);
+      ctx.fillText("← 更好安全（FNR 降低）", W - 190, H - 4);
+
+      // ideal corner wash
+      const g = ctx.createLinearGradient(xOf(0.05), yOf(0.75), xOf(0.25), yOf(0.3));
+      g.addColorStop(0, "rgba(31,122,76,0.12)");
+      g.addColorStop(1, "rgba(31,122,76,0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(padL, padT, W - padL - padR, H - padT - padB);
+
+      POINTS.forEach((p) => {
+        const x = xOf(p.fnr), y = yOf(p.hit);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(x, y, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#14201a";
+        ctx.font = "12px IBM Plex Sans, sans-serif";
+        ctx.fillText(p.name, x + 10, y + 4);
+      });
+    })();
+
+    (function drawAblation() {
+      const c = document.getElementById("ablationChart");
+      const ctx = c.getContext("2d");
+      const W = c.width, H = c.height;
+      ctx.clearRect(0, 0, W, H);
+      const padL = 70, padR = 16, padT = 24, padB = 28;
+      const n = ABLATION.length;
+      const groupW = (W - padL - padR) / n;
+      const barW = groupW / 4.2;
+      const maxY = 0.75;
+      const yScale = (v) => padT + (1 - v / maxY) * (H - padT - padB);
+      const metrics = [
+        { key: "fnr", color: "#2a6b4e", label: "FNR" },
+        { key: "under", color: "#c45c26", label: "Under" },
+        { key: "hit", color: "#5a6b61", label: "Hit@3" },
+      ];
+      ctx.strokeStyle = "rgba(22,61,44,0.1)";
+      [0, 0.25, 0.5].forEach((t) => {
+        const y = yScale(t);
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(W - padR, y);
+        ctx.stroke();
+        ctx.fillStyle = "#5a6b61";
+        ctx.font = "11px IBM Plex Mono, monospace";
+        ctx.fillText((t * 100).toFixed(0) + "%", 8, y + 3);
+      });
+      ABLATION.forEach((row, i) => {
+        const x0 = padL + i * groupW + groupW * 0.18;
+        metrics.forEach((m, j) => {
+          const v = row[m.key];
+          const x = x0 + j * (barW + 3);
+          const y = yScale(v);
+          const h = yScale(0) - y;
+          ctx.fillStyle = m.color;
+          ctx.globalAlpha = 0.88;
+          ctx.fillRect(x, y, barW, h);
+          ctx.globalAlpha = 1;
+        });
+        ctx.fillStyle = "#14201a";
+        ctx.font = "11px IBM Plex Sans, sans-serif";
+        ctx.fillText(row.name, x0 - 2, H - 8);
+      });
+      metrics.forEach((m, i) => {
+        const x = W - 210 + i * 68;
+        ctx.fillStyle = m.color;
+        ctx.fillRect(x, 6, 10, 10);
+        ctx.fillStyle = "#5a6b61";
+        ctx.font = "11px IBM Plex Sans, sans-serif";
+        ctx.fillText(m.label, x + 14, 15);
+      });
+    })();
+  </script>
+</body>
+</html>

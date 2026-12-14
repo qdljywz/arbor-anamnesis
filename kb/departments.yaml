@@ -1,0 +1,38 @@
+version: "0.1.0"
+departments:
+  - name: 急诊科
+    aliases: ["急诊", "ED", "急诊室"]
+  - name: 全科医学科
+    aliases: ["全科", "社区门诊"]
+  - name: 心内科
+    aliases: ["心血管内科", "心脏内科"]
+  - name: 呼吸科
+    aliases: ["呼吸内科", "肺科"]
+  - name: 消化科
+    aliases: ["消化内科"]
+  - name: 神经内科
+    aliases: ["神经科"]
+  - name: 神经外科
+    aliases: []
+  - name: 普外科
+    aliases: ["普通外科"]
+  - name: 骨科
+    aliases: []
+  - name: 耳鼻喉科
+    aliases: ["ENT"]
+  - name: 眼科
+    aliases: []
+  - name: 皮肤科
+    aliases: []
+  - name: 妇科
+    aliases: ["妇产科"]
+  - name: 儿科
+    aliases: []
+  - name: 泌尿外科
+    aliases: ["泌尿科"]
+  - name: 内分泌科
+    aliases: []
+  - name: 精神心理科
+    aliases: ["精神科", "心理科"]
+  - name: 感染科
+    aliases: ["传染科"]

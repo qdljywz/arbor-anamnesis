@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Arbor Anamnesis"
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - name: "Arbor Anamnesis contributors"
+abstract: >-
+  Ablatable Chinese outpatient pre-consultation pipeline: a safety gate
+  decoupled from LLM differential diagnosis (pipeline_v2), with optional
+  test-time deliberation for hard cases. Same-model evaluations on
+  AA-Outpatient-Bench show Pareto gains in red-flag FNR, under-triage, and
+  DiffDx Hit@3 versus direct decoding, with ablation attributing safety to
+  the gate and Hit@3 recovery to decoupled DiffDx.
+license: MIT
+repository-code: "https://github.com/EXAMPLE/arbor-anamnesis"
+keywords:
+  - outpatient
+  - triage
+  - pre-consultation
+  - LLM
+  - evaluation
+version: "0.1.0"

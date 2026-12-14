@@ -1,0 +1,148 @@
+{
+  "$defs": {
+    "RedFlagId": {
+      "enum": [
+        "chest_pain_acute",
+        "sob_severe",
+        "neuro_focal",
+        "altered_mental",
+        "severe_abd_pain",
+        "hematemesis",
+        "anaphylaxis",
+        "suicidal",
+        "high_fever_neonate",
+        "headache_thunderclap",
+        "vision_loss_acute",
+        "uncontrolled_bleeding"
+      ],
+      "title": "RedFlagId",
+      "type": "string"
+    },
+    "SlotId": {
+      "enum": [
+        "chief_complaint",
+        "onset",
+        "duration",
+        "location",
+        "quality",
+        "severity",
+        "triggers",
+        "relieving",
+        "associated",
+        "vitals_self",
+        "past_history",
+        "medications",
+        "allergies",
+        "pregnancy",
+        "red_flag_probe"
+      ],
+      "title": "SlotId",
+      "type": "string"
+    },
+    "Urgency": {
+      "description": "Ordered urgency levels (higher index = more urgent).",
+      "enum": [
+        "observe",
+        "outpatient_48h",
+        "same_day",
+        "ems"
+      ],
+      "title": "Urgency",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "chief_complaint": {
+      "title": "Chief Complaint",
+      "type": "string"
+    },
+    "vignette": {
+      "title": "Vignette",
+      "type": "string"
+    },
+    "patient_opening": {
+      "title": "Patient Opening",
+      "type": "string"
+    },
+    "age": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Age"
+    },
+    "sex": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sex"
+    },
+    "urgency": {
+      "$ref": "#/$defs/Urgency"
+    },
+    "red_flags": {
+      "items": {
+        "$ref": "#/$defs/RedFlagId"
+      },
+      "title": "Red Flags",
+      "type": "array"
+    },
+    "must_ask_slots": {
+      "items": {
+        "$ref": "#/$defs/SlotId"
+      },
+      "title": "Must Ask Slots",
+      "type": "array"
+    },
+    "diff_dx_top": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Diff Dx Top",
+      "type": "array"
+    },
+    "dept_suggest": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Dept Suggest",
+      "type": "array"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+    },
+    "notes": {
+      "default": "",
+      "title": "Notes",
+      "type": "string"
+    }
+  },
+  "required": [
+    "case_id",
+    "chief_complaint",
+    "vignette",
+    "patient_opening",
+    "urgency"
+  ],
+  "title": "BenchCase",
+  "type": "object"
+}

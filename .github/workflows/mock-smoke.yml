@@ -1,0 +1,30 @@
+name: mock-smoke
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Mock baselines
+        env:
+          PYTHONPATH: src:.
+        run: |
+          python -m eval.run_baselines \
+            --mode mock \
+            --strategies direct,safety_pipeline,pipeline_v2 \
+            --limit 8 \
+            --out reports/scorecard_ci_mock.json
+      - name: Reproduce script
+        env:
+          PYTHONPATH: src:.
+        run: python scripts/reproduce_main_table.py --mock --limit 8

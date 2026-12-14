@@ -1,0 +1,29 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+.DS_Store
+.env
+.env.*
+.hf-cache/
+**/hf-cache/
+
+# Local reports by default; ship allow-listed evidence scorecards
+reports/*.json
+!reports/.gitkeep
+!reports/scorecard_aa_deep.json
+!reports/scorecard_aa_innov.json
+!reports/scorecard_mock.json
+
+# Local-only vendor trees & private notes (public tree via scripts/prepare_opensource.py)
+third_party/
+docs/_private*/
+docs/*_do_not_publish*
+scripts/_scrub_scorecard_keys.py
+scripts/_patch_dashboard_numbers.py
+scripts/_patch_dashboard_tables.py
+release/
