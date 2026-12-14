@@ -66,6 +66,15 @@
 
 完整安装、环境变量与本地 Qwen 步骤见 **[docs/INSTALL.md](docs/INSTALL.md)**。
 
+### 两个 requirements 怎么选
+
+| 文件 | 什么时候装 | 装完能做什么 |
+|------|------------|--------------|
+| **`requirements.txt`（默认只装这个）** | 克隆后第一步 | API、患者页、mock 评测；若你**已有** OpenAI 兼容端点，也可直接跑真模型评测 |
+| **`requirements-llm.txt`（可选）** | 要用本仓脚本下载/托管 Qwen，或拉 CMB/DDXPlus 等外推数据时 | `scripts/download_qwen.py`、`serve_qwen_openai.py`、`download_public_datasets.py` 等；**先**按本机 CUDA 装好 `torch`，再装这一份 |
+
+多数贡献者 / 评阅者：**只装 `requirements.txt` 即可**。不要两份一起盲装。
+
 ```bash
 python -m venv .venv
 # Windows: .\.venv\Scripts\activate
@@ -78,12 +87,7 @@ uvicorn services.orchestrator.app:app --reload --port 8080
 # http://127.0.0.1:8080  （UI 默认策略 = Arbor Anamnesis / pipeline_v2）
 ```
 
-| 依赖文件 | 覆盖什么 |
-|----------|----------|
-| `requirements.txt` | API、患者页、mock 评测（无 GPU） |
-| `requirements-llm.txt` | `download_qwen` / `serve_qwen_openai` / 公开数据集脚本（需先自行安装匹配的 CUDA `torch`） |
-
-复现主表（已有 OpenAI 兼容端点时）：
+复现主表（已有 OpenAI 兼容端点时，**仍只需** `requirements.txt`）：
 
 ```bash
 set AA_LLM_MODE=llm
@@ -93,6 +97,7 @@ set AA_LLM_MODEL=Qwen/Qwen2.5-7B-Instruct
 python -m eval.run_aa_innov --limit 40 --strategies direct,safety_pipeline,pipeline_v2
 ```
 
+若要在本机用仓库脚本起 Qwen 服务，见 [INSTALL · 真实 Qwen](docs/INSTALL.md#真实-qwen25-7b复现主表)。
 ## 目录
 
 - `src/arbor_anamnesis/` — schema、指标、KB 读取  

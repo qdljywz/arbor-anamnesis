@@ -1,7 +1,10 @@
-# Core runtime: API, mock eval, scorecard (no GPU / no model weights).
+# DEFAULT install — most users only need this file:
 #   pip install -r requirements.txt
-# Optional local Qwen / public dataset download scripts:
-#   see requirements-llm.txt and docs/INSTALL.md
+# Covers: API, patient UI, mock eval, scorecard; also real-LLM eval if you already
+# have an OpenAI-compatible endpoint (set AA_LLM_BASE_URL).
+#
+# Do NOT install requirements-llm.txt unless you need local Qwen download/serve
+# scripts or public dataset downloaders. See docs/INSTALL.md.
 
 pydantic>=2.6
 fastapi>=0.115

@@ -1,13 +1,21 @@
 # 安装与运行
 
-## 依赖怎么分
+## 依赖怎么分（先看这里）
 
-| 文件 | 用途 | 需要 GPU / 权重？ |
-|------|------|-------------------|
-| `requirements.txt` | API、患者页、mock 评测、读 scorecard | 否 |
-| `requirements-llm.txt` | 本地下载/托管 Qwen、拉公开外推集 | 是（本地托管时） |
+仓库里有 **两个** requirements 文件，不是重复，是「默认 / 可选」：
 
-`pyproject.toml` 的 `dependencies` 与 `requirements.txt` 对齐；可选：`pip install -e .`（仍建议同时装 `requirements.txt`，与 CI 一致）。
+| 文件 | 什么时候装 | 需要 GPU / 权重？ |
+|------|------------|-------------------|
+| **`requirements.txt`** | **默认只装这个** | 否 |
+| **`requirements-llm.txt`** | 仅当要用本仓 `download_qwen` / `serve_qwen_openai` / 公开数据集下载脚本 | 本地托管模型时需要；只调远程 API 则不必装 |
+
+判定规则：
+
+1. 想跑 API、患者页、mock → 只装 `requirements.txt`。  
+2. 已有 vLLM / Ollama / 其它 OpenAI 兼容端点，要跑真模型评测 → **仍只装** `requirements.txt`（通过 `AA_LLM_BASE_URL` 连接）。  
+3. 要在本机用本仓脚本下载并托管 Qwen，或下载 CMB/DDXPlus → 先自行安装匹配的 CUDA `torch`，再装 `requirements-llm.txt`。
+
+`pyproject.toml` 的 `dependencies` 与 `requirements.txt` 对齐；`[project.optional-dependencies] llm` 对应 `requirements-llm.txt`。可选：`pip install -e .`（仍建议同时装 `requirements.txt`，与 CI 一致）。
 
 评测脚本会把仓库根与 `src/` 加入 `sys.path`，**不必**先 editable install 也能 `python -m eval.*`。
 

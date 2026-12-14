@@ -1,15 +1,19 @@
-# Optional extras beyond requirements.txt.
-# Install order:
+# OPTIONAL — skip this file unless you need the scripts listed below.
+# Most users: pip install -r requirements.txt   (only)
+#
+# Install order when you do need it:
 #   1) pip install -r requirements.txt
 #   2) install a CUDA torch wheel matching your driver:
 #        https://pytorch.org/get-started/locally/
 #   3) pip install -r requirements-llm.txt
 #
-# Used by:
-#   scripts/download_qwen.py          → huggingface_hub
-#   scripts/serve_qwen_openai.py      → transformers + torch (+ fastapi already in core)
+# Unlocks:
+#   scripts/download_qwen.py
+#   scripts/serve_qwen_openai.py
 #   scripts/download_public_datasets.py / download_cmb_exam*.py
-#                                     → datasets, huggingface_hub, modelscope
+#
+# If you already have vLLM/Ollama/etc., you do NOT need this file for eval —
+# point AA_LLM_BASE_URL at that server after installing requirements.txt only.
 #
 # torch is intentionally not pinned here — wrong CPU/CUDA wheel is a common failure mode.
 
