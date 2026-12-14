@@ -4,7 +4,7 @@
 
 门诊预问诊真正难的，不是让模型多说几句，而是同时做成两件事：危险信号尽量别漏，鉴别列表还要写得有用。只靠一次生成，漏检容易冒出来；规则收得太紧，鉴别又常被压空。两边互相挤压，是这类系统常见的失败方式。
 
-Arbor Anamnesis 的做法是把职责拆开：规则管红旗和紧急度下限，模型单独写 DiffDx。默认策略 `pipeline_v2` 在同一基座 **Qwen2.5-7B-Instruct** 上相对 Direct，漏检和欠分诊都下降，Hit@3 上升；相对「只有规则」的路径，FNR 仍为 0，Hit@3 从约 0.25 回到 0.83。安全靠闸门稳住，鉴别不必跟着一起牺牲。
+**Arbor Anamnesis** 的做法是把职责拆开：规则管红旗和紧急度下限，模型单独写 DiffDx。在同一基座 **Qwen2.5-7B-Instruct** 上相对 Direct，漏检和欠分诊都下降，Hit@3 上升；相对「只有规则」的路径，FNR 仍为 0，Hit@3 从约 0.25 回到 0.83。安全靠闸门稳住，鉴别不必跟着一起牺牲。
 
 仓库里一并提供可跑的编排、版本化知识面、AA-Outpatient-Bench 和 scorecard。改红旗词表或 DiffDx 步骤之后，可以直接看出变好还是变坏——这比再换一个更大的模型，更贴近预问诊要解决的问题。
 
@@ -21,8 +21,8 @@ Arbor Anamnesis 的做法是把职责拆开：规则管红旗和紧急度下限�
 
 ## 主要结果（Qwen2.5-7B-Instruct，N=40）
 
-| | Direct | pipeline_v2 |
-|--|-------:|------------:|
+| | Direct | Arbor Anamnesis |
+|--|-------:|----------------:|
 | 红旗漏检 FNR | 0.200 | 0.000 |
 | 欠分诊 | 0.250 | 0.075 |
 | DiffDx Hit@3 | 0.575 | 0.825 |
@@ -30,15 +30,17 @@ Arbor Anamnesis 的做法是把职责拆开：规则管红旗和紧急度下限�
 
 假阳性约 2.5%。完整表与分层指标见 [AA_DEEP_METRICS_REPORT](reports/AA_DEEP_METRICS_REPORT.md)；可视化看板：[在线打开](https://qdljywz.github.io/arbor-anamnesis/)（源文件 [`reports/experiment_dashboard.html`](reports/experiment_dashboard.html)）。评测集 [AA-Outpatient-Bench](datasets/aa_outpatient_bench/) 随仓开源。
 
+复现时默认编排的策略 ID 为 `pipeline_v2`（闸门 + 独立 DiffDx）。
+
 ## 仓库交付
 
-1. **默认主路径** — `pipeline_v2`：闸门 + 独立 DiffDx，已做过同场对照。  
-2. **可拆贡献的对照** — Direct / 纯规则 / v2 同场，分得清安全与鉴别各自来自哪一层。  
+1. **默认识别路径** — 红旗闸门 + 独立 DiffDx，已做过同场对照。  
+2. **可拆贡献的对照** — Direct / 纯规则 / 本系统同场，分得清安全与鉴别各自来自哪一层。  
 3. **门诊向指标与基准** — FNR、欠分诊、Hit@3、红旗分层；主集是中文预问诊 vignette。  
 4. **可改的知识面** — `kb/` 中红旗、科室、槽位带版本，scorecard 记下指纹。  
 5. **可跑的原型** — API、简单患者侧页面与评测入口在同一仓库。
 
-Arbor Deliberation（测试时搜索）留给困难样本；当前设定下未稳定超过流水线，因此不默认开启。
+Arbor Deliberation（测试时搜索）留给困难样本；当前设定下未稳定超过默认流水线，因此不默认开启。
 
 ## 快速开始
 
@@ -67,17 +69,17 @@ python -m eval.run_aa_innov --limit 40 --strategies direct,safety_pipeline,pipel
 
 ```text
 主诉 → 红旗检测 → 紧急度 / 科室
-     → LLM DiffDx（pipeline_v2，默认）
+     → LLM DiffDx（默认）
      → 可选 Arbor Deliberation
      → 结构化输出与患者说明
 ```
 
-| 策略 | 说明 |
-|------|------|
-| `direct` | 单次结构化生成，基线 |
-| `safety_pipeline` | 以规则为主，用来对照安全收益从哪来 |
-| `pipeline_v2` | 默认主系统 |
-| `deliberate_*` | 测试时搜索，按需开启 |
+| 对外称呼 | 策略 ID | 说明 |
+|----------|---------|------|
+| Direct | `direct` | 单次结构化生成，基线 |
+| 纯规则闸门 | `safety_pipeline` | 用来对照安全收益从哪来 |
+| Arbor Anamnesis（默认） | `pipeline_v2` | 闸门 + 独立 DiffDx |
+| Arbor Deliberation | `deliberate_*` | 测试时搜索，按需开启 |
 
 ## 目录
 
