@@ -1,4 +1,4 @@
-# 实验结果示例（病例走读）
+# 实验结果示例（病例对照）
 
 来源：同权 **Qwen2.5-7B-Instruct** · AA-Outpatient-Bench（合成 vignette）· 主 scorecard `scorecard_aa_deep.json`。  
 机器可读摘要：[`example_cases.json`](example_cases.json)。看板可视化：[在线打开](https://qdljywz.github.io/arbor-anamnesis/#examples)。

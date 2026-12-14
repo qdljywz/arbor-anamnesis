@@ -2,7 +2,7 @@
   "source_scorecard": "reports/scorecard_aa_deep.json",
   "model": "Qwen2.5-7B-Instruct",
   "n_bench": 40,
-  "note": "Curated walkthroughs from AA-Outpatient-Bench. Synthetic vignettes; not clinical validation. Hit@3 uses the published synonym-aware scorer.",
+  "note": "Curated case comparisons from AA-Outpatient-Bench. Synthetic vignettes; not clinical validation. Hit@3 uses the published synonym-aware scorer.",
   "cases": [
     {
       "case_id": "aa-001",
