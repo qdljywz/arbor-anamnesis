@@ -28,7 +28,7 @@ Arbor Anamnesis 的做法是把职责拆开：规则管红旗和紧急度下限�
 | DiffDx Hit@3 | 0.575 | 0.825 |
 | 红旗例 Hit@3 | 0.250 | 0.750 |
 
-假阳性约 2.5%。完整表与分层指标见 [AA_DEEP_METRICS_REPORT](reports/AA_DEEP_METRICS_REPORT.md)，可视化见 [experiment_dashboard.html](reports/experiment_dashboard.html)。评测集 [AA-Outpatient-Bench](datasets/aa_outpatient_bench/) 随仓开源。
+假阳性约 2.5%。完整表与分层指标见 [AA_DEEP_METRICS_REPORT](reports/AA_DEEP_METRICS_REPORT.md)；可视化看板：[在线打开](https://qdljywz.github.io/arbor-anamnesis/)（源文件 [`reports/experiment_dashboard.html`](reports/experiment_dashboard.html)）。评测集 [AA-Outpatient-Bench](datasets/aa_outpatient_bench/) 随仓开源。
 
 ## 仓库交付
 
