@@ -219,5 +219,5 @@
     "Pareto improve vs qwen_safety_pipeline: qwen_pipeline_v2 (FNR 0.000≤0.000, Hit@3 0.825>0.250)",
     "Pareto improve vs qwen_direct: qwen_pipeline_v2 (FNR 0.000≤0.200, Hit@3 0.825>0.575)"
   ],
-  "disclaimer": "AA-Outpatient-Bench synthetic vignettes. pipeline_v2 = safety gate + LLM DiffDx; pipeline_sparring = propose/attack/revise; deliberate_* = dual-objective test-time search (escalate). Not clinical validation."
+  "disclaimer": "AA-Outpatient-Bench synthetic vignettes. Main comparison: direct / safety_pipeline / pipeline_v2 (gate + LLM DiffDx). Not clinical validation."
 }

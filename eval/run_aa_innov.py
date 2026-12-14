@@ -277,7 +277,7 @@ def main(
         "disclaimer": (
             "AA-Outpatient-Bench synthetic vignettes. "
             "pipeline_v2 = safety gate + LLM DiffDx; "
-            "pipeline_sparring = propose/attack/revise; "
+            "optional strategies are experimental and not part of the public main table; "
             "deliberate_* = Arbor Deliberation test-time search (escalate). "
             "Not clinical validation."
         ),

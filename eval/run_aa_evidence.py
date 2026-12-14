@@ -198,7 +198,7 @@ def main(
         "disclaimer": (
             "AA-Outpatient-Bench synthetic vignettes. "
             "pipeline_v2 = safety gate + LLM DiffDx; "
-            "pipeline_sparring = propose/attack/revise; "
+            "optional strategies are experimental and not part of the public main table; "
             "deliberate_* = Arbor Deliberation test-time search. "
             "Not clinical validation."
         ),
@@ -246,9 +246,8 @@ def main(
 |------|------|
 | `direct` | 单次 LLM 结构化输出 |
 | `safety_pipeline` | 固定安全流水线（规则，无 LLM DiffDx） |
-| `pipeline_v2` | 安全闸门 + LLM DiffDx |
-| `pipeline_sparring` | 安全闸门 + 生成/攻击/修订自博弈 |
-| `deliberate_dx` / `deliberate_bon` | 双目标测试时搜索（晋级用） |
+| `pipeline_v2` | 安全闸门 + LLM DiffDx（默认主系统） |
+| `deliberate_*` | 可选测试时搜索（非默认） |
 
 ## 4. 泛化边界
 

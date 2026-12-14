@@ -403,12 +403,10 @@
           <span><i style="background:#a65d1a"></i>Direct</span>
           <span><i style="background:#7a8f82"></i>旧流水线</span>
           <span><i style="background:#2a6b4e"></i>pipeline_v2</span>
-          <span><i style="background:#c45c26"></i>sparring（已降级）</span>
         </p>
         <canvas class="spark" id="paretoChart" width="920" height="220" aria-label="帕累托散点"></canvas>
         <p class="note">
-          理想区在左上：低 FNR + 高 Hit@3。v2 相对 Direct 与旧流水线都进入更好象限；
-          sparring 也在安全侧，但鉴别与延迟都不如 v2。
+          理想区在左上：低 FNR + 高 Hit@3。v2 相对 Direct 与旧流水线都进入更好象限。
         </p>
       </div>
     </section>
@@ -427,19 +425,11 @@
         <strong>关键设计选择：</strong>安全用规则工具硬约束，鉴别用 LLM 单独生成。
         避免「为了安全把鉴别列表冲掉」，也避免「为了刷 Hit@3 放松分诊」。
       </p>
-      <div class="grid-2" style="margin-top:1rem">
-        <div class="panel">
-          <h3>对照条件含义</h3>
-          <p class="mini"><b>Direct</b>：一次结构化 JSON，无安全工具。</p>
-          <p class="mini"><b>旧安全流水线</b>：红旗+固定追问+启发式收束，无独立 LLM 鉴别。</p>
-          <p class="mini"><b>pipeline_v2</b>：闸门 + 独立 LLM DiffDx（当前主系统）。</p>
-          <p class="mini"><b>sparring</b>：生成→攻击→修订自博弈；实验后降级。</p>
-        </div>
-        <div class="panel">
-          <h3>为什么砍掉默认 sparring</h3>
-          <p class="mini">同安全水平下 Hit@3 0.625 &lt; v2 的 0.700，平均延迟约 18.6s vs 3.2s。</p>
-          <p class="mini">大胆尝试有记录价值；作为默认主路径不成立。</p>
-        </div>
+      <div class="panel" style="margin-top:1rem">
+        <h3>对照条件含义</h3>
+        <p class="mini"><b>Direct</b>：一次结构化 JSON，无安全工具。</p>
+        <p class="mini"><b>旧安全流水线</b>：红旗+固定追问+启发式收束，无独立 LLM 鉴别。</p>
+        <p class="mini"><b>pipeline_v2</b>：闸门 + 独立 LLM DiffDx（当前主系统）。</p>
       </div>
     </section>
 
@@ -514,7 +504,7 @@
           </tbody>
         </table>
         <p class="note">
-          本轮设定：ASK 不写入新患者信息；单轮 vignette。产物：<code>scorecard_aa_innov.json</code>、<code>AA_INNOV_REPORT.md</code>。
+          本轮设定：ASK 不写入新患者信息；单轮 vignette。主产物：<code>scorecard_aa_deep.json</code>、<code>AA_DEEP_METRICS_REPORT.md</code>。
         </p>
       </div>
     </section>
