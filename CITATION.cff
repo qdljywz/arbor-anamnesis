@@ -8,15 +8,18 @@ abstract: >-
   Ablatable Chinese outpatient pre-consultation pipeline: a safety gate
   decoupled from LLM differential diagnosis (pipeline_v2), with optional
   test-time deliberation for hard cases. Same-model evaluations on
-  AA-Outpatient-Bench show Pareto gains in red-flag FNR, under-triage, and
-  DiffDx Hit@3 versus direct decoding, with ablation attributing safety to
-  the gate and Hit@3 recovery to decoupled DiffDx.
+  AA-Outpatient-Bench with Qwen2.5-7B-Instruct show Pareto gains in red-flag
+  FNR, under-triage, and DiffDx Hit@3 versus direct decoding, with ablation
+  attributing safety to the gate and Hit@3 recovery to decoupled DiffDx.
+  Base model: https://huggingface.co/Qwen/Qwen2.5-7B-Instruct
+  (ModelScope: https://www.modelscope.cn/models/Qwen/Qwen2.5-7B-Instruct).
 license: MIT
-repository-code: "https://github.com/EXAMPLE/arbor-anamnesis"
+repository-code: "https://github.com/qdljywz/arbor-anamnesis"
 keywords:
   - outpatient
   - triage
   - pre-consultation
   - LLM
+  - Qwen
   - evaluation
 version: "0.1.0"

@@ -2,12 +2,12 @@
 
 ## 价值落在哪
 
-预问诊系统被人丢掉，很少是因为「字不够多」，更多是因为两类结果让人无法信任：
+预问诊系统被人丢掉，很少是因为「话不够多」，更多是两类结果让人无法信任：
 
 - 危险情况没拦住  
-- 或者拦得很紧，但给医生/患者的鉴别几乎没有信息量  
+- 或者拦得很紧，但鉴别几乎没有信息量  
 
-Arbor 的贡献是把这两类失败拆开治理，并证明默认流水线可以同时改善，而不是被迫二选一：
+Arbor 的贡献，是把这两类失败拆开治理，并证明默认流水线可以同时改善，而不必被迫二选一：
 
 | 你真正要的 | 本仓库对应什么 |
 |------------|----------------|
@@ -16,9 +16,16 @@ Arbor 的贡献是把这两类失败拆开治理，并证明默认流水线可�
 | 改完知道有没有倒退 | AA-Outpatient-Bench + 门诊向指标 + KB/协议指纹 |
 | 不默认烧延迟 | 主路径是流水线；Deliberation 按难例保留 |
 
-一句话：**先把「安全」和「有用」做成可分开验收的两层，再交给同权实验决定默认开哪一层、要不要加时。**
+一句话：先把「安全」和「有用」做成可分开验收的两层，再交给同权实验决定默认开哪一层、要不要加时。
 
-## 主表（Qwen2.5-7B · AA-40 · red_flags 0.2.0）
+## 基座模型
+
+主实验固定使用 **Qwen2.5-7B-Instruct**。权重不随仓分发，下载地址：
+
+- Hugging Face：https://huggingface.co/Qwen/Qwen2.5-7B-Instruct  
+- ModelScope：https://www.modelscope.cn/models/Qwen/Qwen2.5-7B-Instruct  
+
+## 主表（Qwen2.5-7B-Instruct · AA-40 · red_flags 0.2.0）
 
 相对 Direct：
 
@@ -29,9 +36,9 @@ Arbor 的贡献是把这两类失败拆开治理，并证明默认流水线可�
 | Hit@3 | 0.575 | 0.825 |
 | 红旗例 Hit@3 | 0.250 | 0.750 |
 
-相对 `safety_pipeline`：FNR 同为 0，Hit@3 0.25 → 0.825。假阳性约 2.5%。
+相对 `safety_pipeline`：FNR 同为 0，Hit@3 从 0.25 升到 0.825。假阳性约 2.5%。
 
-读法：闸门解释安全；独立 DiffDx 解释鉴别回升。完整表：[AA_DEEP_METRICS_REPORT.md](../reports/AA_DEEP_METRICS_REPORT.md) · 看板：[experiment_dashboard.html](../reports/experiment_dashboard.html)
+读法：闸门解释安全收益；独立 DiffDx 解释鉴别回升。完整表见 [AA_DEEP_METRICS_REPORT.md](../reports/AA_DEEP_METRICS_REPORT.md)，看板见 [experiment_dashboard.html](../reports/experiment_dashboard.html)。
 
 ## 仓库里已经能直接用的
 
@@ -43,9 +50,9 @@ Arbor 的贡献是把这两类失败拆开治理，并证明默认流水线可�
 
 ## 建议下一步
 
-1. 三五个病例的前后输出对照（比只看表更容易讲清）  
-2. 复现主表的一键脚本  
-3. 第二个模型重复同一协议  
+1. 挑三五个病例做前后输出对照（比只看表更容易讲清）  
+2. 用一键脚本复现主表  
+3. 换第二个模型，按同一协议重跑  
 4. 小规模专家抽检  
 5. 真多轮追问与槽位覆盖曲线  
 6. 导诊用稳定 JSON  

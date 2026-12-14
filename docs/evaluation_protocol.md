@@ -47,7 +47,9 @@
 # 离线 mock（无 GPU）——流水线冒烟，不是模型实验
 python -m eval.run_baselines --mode mock --out reports/scorecard_mock.json
 
-# 真实 Qwen（需你先部署 OpenAI 兼容服务；本仓库默认不下载权重）
+# 真实 Qwen2.5-7B-Instruct（权重请自行下载，本仓不附带）
+# HF: https://huggingface.co/Qwen/Qwen2.5-7B-Instruct
+# ModelScope: https://www.modelscope.cn/models/Qwen/Qwen2.5-7B-Instruct
 set AA_LLM_MODE=llm
 set AA_LLM_BASE_URL=http://127.0.0.1:8000/v1
 set AA_LLM_API_KEY=EMPTY

@@ -32,7 +32,8 @@ git push -u origin main
 Release 正文建议只写：
 
 - MIT  
-- 主结果：Qwen2.5-7B · AA-40 · 见 `reports/AA_DEEP_METRICS_REPORT.md`  
+- 主结果：Qwen2.5-7B-Instruct · AA-40 · 见 `reports/AA_DEEP_METRICS_REPORT.md`  
+- 基座模型下载：https://huggingface.co/Qwen/Qwen2.5-7B-Instruct （ModelScope：https://www.modelscope.cn/models/Qwen/Qwen2.5-7B-Instruct）  
 - 范围：`docs/PUBLIC_CLAIMS.md`  
 
 ## 6. 本地冒烟（上传前可选）

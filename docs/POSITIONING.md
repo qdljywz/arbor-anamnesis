@@ -5,7 +5,7 @@
 做中文门诊预问诊时，系统通常要同时给出：要不要警惕危险信号、紧急度大概在哪一档、挂什么科、鉴别方向有哪些。  
 难点在于：**偏安全**和**偏有用**经常互相挤压。模型一次生成，流程短，红旗不够稳；规则管死，漏检下来了，鉴别列表却常常空到没有参考价值。产品上就会陷入「要么不敢用，要么不好用」。
 
-Arbor Anamnesis 把这件事当成编排问题来做，而不是再堆一轮提示词或默认上更重的推理。
+Arbor Anamnesis 把这件事当成编排问题来做，而不是再堆一轮提示词，或默认上更重的推理。
 
 ## 我们给出的解法
 
@@ -16,11 +16,11 @@ Arbor Anamnesis 把这件事当成编排问题来做，而不是再堆一轮提�
 3. 慢思考（Arbor Deliberation）只留给困难样本；当前实验未显示它该当默认  
 
 价值不在「又能输出一段医疗话术」，而在于：**用同场对照证明，安全与鉴别可以一起改善，并且改善分别来自哪一层。**  
-对工程团队，这意味着改词表、改 DiffDx、改是否加时，都有同一套门诊向指标可回归。
+对工程团队来说，改词表、改 DiffDx、改是否加时，都可以用同一套门诊向指标做回归。
 
 ## 证据抓手
 
-AA-Outpatient-Bench（随仓开源）+ scorecard。主表在 Qwen2.5-7B、N=40 上：相对 Direct，FNR、欠分诊、Hit@3 同向变好；相对纯规则，FNR 持平为 0 而 Hit@3 回升。详见 [VALUE.md](VALUE.md)。
+AA-Outpatient-Bench（随仓开源）+ scorecard。主表在 **Qwen2.5-7B-Instruct**（[Hugging Face](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct) / [ModelScope](https://www.modelscope.cn/models/Qwen/Qwen2.5-7B-Instruct)）、N=40 上：相对 Direct，FNR、欠分诊、Hit@3 同向变好；相对纯规则，FNR 持平为 0，Hit@3 回升。详见 [VALUE.md](VALUE.md)。
 
 ## 默认流程
 
